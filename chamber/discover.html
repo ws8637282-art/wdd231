@@ -1,40 +1,72 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Discover | Chamber of Commerce</title>
+    <meta name="description" content="Discover local attractions, parks, landmarks, and places of interest in the Plainside Valley area.">
+    <meta name="author" content="Whitney Carleen Snyder">
 
-    <link rel="stylesheet" href="styles/base.css">
-    <link rel="stylesheet" href="styles/discover.css">
+    <meta property="og:title" content="Discover | Plainside Valley Chamber of Commerce">
+    <meta property="og:description" content="Explore places of interest in the Plainside Valley area.">
+    <meta property="og:type" content="website">
 
-    <script type="module" src="scripts/discover.js" defer></script>
+    <title>Discover | Plainside Valley Chamber of Commerce</title>
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/discover.css">
+
+    <script type="module" src="js/discover.js"></script>
 </head>
 
 <body>
+    <header>
+        <div class="header-content">
+            <img src="images/logo.svg" alt="Plainside Valley Chamber of Commerce logo" width="60" height="60">
+            <div>
+                <h1>Plainside Valley</h1>
+                <p>Chamber of Commerce</p>
+            </div>
+        </div>
 
-<header>
-    <!-- Existing header -->
-</header>
+        <button id="menu-button" aria-label="Open navigation menu">☰</button>
 
-<nav>
-    <!-- Existing navigation -->
-</nav>
+        <nav id="navigation">
+            <a href="index.html">Home</a>
+            <a href="directory.html">Directory</a>
+            <a href="join.html">Join</a>
+            <a href="discover.html" aria-current="page">Discover</a>
+        </nav>
+    </header>
 
-<main>
+    <main>
+        <h2 class="page-title">Discover Our Community</h2>
 
-    <section id="visit-message"></section>
+        <section class="visit-message">
+            <p id="visit-message">Welcome! Let us know if you have any questions.</p>
+        </section>
 
-    <h1>Discover Our Community</h1>
+        <section id="discover-gallery" class="discover-gallery" aria-label="Places of interest">
+            <!-- JavaScript adds the eight attraction cards here -->
+        </section>
+    </main>
 
-    <div class="discover-grid" id="discover-grid"></div>
+    <footer>
+        <div>
+            <h2>Plainside Valley Chamber of Commerce</h2>
+            <p>123 Main Street, Plainside Valley</p>
+            <p>Email: info@plainsidevalley.org</p>
+            <p>Phone: (000) 123-4567</p>
+        </div>
 
-</main>
-
-<footer>
-    <!-- Existing footer -->
-</footer>
-
+        <div>
+            <p>WDD231 Chamber Project</p>
+            <p>Whitney Carleen Snyder</p>
+            <p>&copy; <span id="current-year"></span> Plainside Valley Chamber of Commerce</p>
+            <p>Last Modified: <span id="last-modified"></span></p>
+        </div>
+    </footer>
 </body>
 </html>
