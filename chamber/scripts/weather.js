@@ -1,123 +1,159 @@
 
-const API_KEY = "YOUR_API_KEY";
+const API_KEY = "YOUR_API_KEY_HERE";
 
-// Approximate Plainside Valley, Washington coordinates
-const LAT = 47.5;
-const LON = -121.9;
+// Apia, Samoa
+const LATITUDE = -13.8333;
+const LONGITUDE = -171.7667;
 
 const currentWeather = document.querySelector("#current-weather");
-const weatherForecast = document.querySelector("#weather-forecast");
+const forecastContainer = document.querySelector("#forecast");
 
-async function getWeather() {
+const weatherURL = `https://api.openweathermap.org/data/2.5/weather?lat=${LATITUDE}&lon=${LONGITUDE}&appid=${API_KEY}&units=metric`;
+
+const forecastURL = `https://api.openweathermap.org/data/2.5/forecast?lat=${LATITUDE}&lon=${LONGITUDE}&appid=${API_KEY}&units=metric`;
+
+// GET CURRENT WEATHER
+async function getCurrentWeather() {
     try {
-        const currentURL =
-            `https://api.openweathermap.org/data/2.5/weather?lat=${LAT}&lon=${LON}&appid=${API_KEY}&units=imperial`;
+        const response = await fetch(weatherURL);
 
-        const forecastURL =
-            `https://api.openweathermap.org/data/2.5/forecast?lat=${LAT}&lon=${LON}&appid=${API_KEY}&units=imperial`;
-
-        const [currentResponse, forecastResponse] = await Promise.all([
-            fetch(currentURL),
-            fetch(forecastURL)
-        ]);
-
-        if (!currentResponse.ok || !forecastResponse.ok) {
-            throw new Error("Unable to retrieve weather information.");
+        if (!response.ok) {
+            throw new Error("Unable to get current weather.");
         }
 
-        const currentData = await currentResponse.json();
-        const forecastData = await forecastResponse.json();
+        const data = await response.json();
 
-        displayCurrentWeather(currentData);
-        displayForecast(forecastData);
+        const temperature = Math.round(data.main.temp);
+        const description = data.weather[0].description;
+        const icon = data.weather[0].icon;
+
+        currentWeather.innerHTML = `
+            <h3>Apia, Samoa</h3>
+
+            <div class="weather-current-details">
+                <img
+                    src="https://openweathermap.org/img/wn/${icon}@2x.png"
+                    alt="${description}"
+                >
+
+                <div>
+                    <p class="temperature">${temperature}&deg;C</p>
+                    <p>${description}</p>
+                </div>
+            </div>
+        `;
 
     } catch (error) {
-        currentWeather.innerHTML =
-            "<p>Current weather is unavailable.</p>";
-
-        weatherForecast.innerHTML =
-            "<p>Weather forecast is unavailable.</p>";
-
+        currentWeather.textContent =
+            "Weather information is currently unavailable.";
         console.error(error);
     }
 }
 
-function displayCurrentWeather(data) {
-    const temperature = Math.round(data.main.temp);
-    const description = data.weather[0].description;
-    const icon = data.weather[0].icon;
-    const humidity = data.main.humidity;
+// GET THREE-DAY FORECAST
+async function getForecast() {
+    try {
+        const response = await fetch(forecastURL);
 
-    currentWeather.innerHTML = `
-        <img
-            src="https://openweathermap.org/img/wn/${icon}@2x.png"
-            alt="${description}"
-            width="80"
-            height="80"
-        >
-
-        <p class="temperature">${temperature}&deg;F</p>
-
-        <p>${description}</p>
-
-        <p>Humidity: ${humidity}%</p>
-    `;
-}
-
-function displayForecast(data) {
-    const dailyForecasts = {};
-
-    data.list.forEach(item => {
-        const date = item.dt_txt.split(" ")[0];
-
-        if (!dailyForecasts[date]) {
-            dailyForecasts[date] = {
-                temperatures: [],
-                descriptions: [],
-                icons: []
-            };
+        if (!response.ok) {
+            throw new Error("Unable to get weather forecast.");
         }
 
-        dailyForecasts[date].temperatures.push(item.main.temp);
-        dailyForecasts[date].descriptions.push(item.weather[0].description);
-        dailyForecasts[date].icons.push(item.weather[0].icon);
-    });
+        const data = await response.json();
 
-    const nextThreeDays = Object.entries(dailyForecasts).slice(1, 4);
+        // Group forecast readings by date.
+        const dailyForecast = {};
 
-    weatherForecast.innerHTML = nextThreeDays.map(([date, info]) => {
-        const averageTemperature = Math.round(
-            info.temperatures.reduce((sum, temp) => sum + temp, 0) /
-            info.temperatures.length
-        );
+        data.list.forEach(item => {
+            const date = item.dt_txt.split(" ")[0];
 
-        const dayName = new Date(`${date}T12:00:00`)
-            .toLocaleDateString("en-US", {
-                weekday: "long"
+            if (!dailyForecast[date]) {
+                dailyForecast[date] = {
+                    temperatures: [],
+                    descriptions: [],
+                    icons: []
+                };
+            }
+
+            dailyForecast[date].temperatures.push(item.main.temp);
+            dailyForecast[date].descriptions.push(item.weather[0].description);
+            dailyForecast[date].icons.push(item.weather[0].icon);
+        });
+
+        // Exclude today and get the next three days.
+        const today = new Date().toLocaleDateString("en-CA", {
+            timeZone: "Pacific/Apia"
+        });
+
+        const dates = Object.keys(dailyForecast)
+            .filter(date => date > today)
+            .sort()
+            .slice(0, 3);
+
+        if (dates.length === 0) {
+            throw new Error("No forecast data available.");
+        }
+
+        forecastContainer.innerHTML = "";
+
+        dates.forEach(date => {
+            const day = dailyForecast[date];
+
+            const averageTemperature = Math.round(
+                day.temperatures.reduce((total, temp) => total + temp, 0) /
+                day.temperatures.length
+            );
+
+            const minTemperature = Math.round(
+                Math.min(...day.temperatures)
+            );
+
+            const maxTemperature = Math.round(
+                Math.max(...day.temperatures)
+            );
+
+            // Use the weather description closest to midday.
+            const middayIndex = day.descriptions.length > 4 ? 4 : 0;
+
+            const description = day.descriptions[middayIndex];
+            const icon = day.icons[middayIndex];
+
+            const formattedDate = new Date(
+                `${date}T12:00:00+13:00`
+            ).toLocaleDateString("en-US", {
+                weekday: "long",
+                timeZone: "Pacific/Apia"
             });
 
-        const description = info.descriptions[0];
-        const icon = info.icons[0];
+            const card = document.createElement("div");
+            card.classList.add("forecast-card");
 
-        return `
-            <div class="forecast-day">
-
-                <h4>${dayName}</h4>
+            card.innerHTML = `
+                <h4>${formattedDate}</h4>
 
                 <img
                     src="https://openweathermap.org/img/wn/${icon}.png"
                     alt="${description}"
-                    width="50"
-                    height="50"
                 >
-
-                <p>${averageTemperature}&deg;F average</p>
 
                 <p>${description}</p>
 
-            </div>
-        `;
-    }).join("");
+                <p><strong>${averageTemperature}&deg;C average</strong></p>
+
+                <p>Low: ${minTemperature}&deg;C</p>
+                <p>High: ${maxTemperature}&deg;C</p>
+            `;
+
+            forecastContainer.appendChild(card);
+        });
+
+    } catch (error) {
+        forecastContainer.textContent =
+            "Forecast information is currently unavailable.";
+        console.error(error);
+    }
 }
 
-getWeather();
+// RUN WEATHER FUNCTIONS
+getCurrentWeather();
+getForecast();
