@@ -1,67 +1,76 @@
-import { attractions } from "../data/discover.mjs";
 
-const grid = document.querySelector("#discover-grid");
+import { discoverPlaces } from "../data/discover.mjs";
 
-attractions.forEach(item => {
+const gallery = document.querySelector("#discover-gallery");
 
-    const card = document.createElement("section");
-    card.classList.add("card");
+function displayPlaces() {
+    discoverPlaces.forEach((place) => {
+        const card = document.createElement("article");
+        card.classList.add("discover-card");
 
-    card.innerHTML = `
-        <h2>${item.name}</h2>
+        const heading = document.createElement("h2");
+        heading.textContent = place.name;
 
-        <figure>
-            <img src="${item.image}"
-                 alt="${item.name}"
-                 loading="lazy"
-                 width="300"
-                 height="200">
-        </figure>
+        const figure = document.createElement("figure");
+        const image = document.createElement("img");
 
-        <address>${item.address}</address>
+        image.src = place.image;
+        image.alt = place.alt;
+        image.width = 300;
+        image.height = 200;
+        image.loading = "lazy";
 
-        <p>${item.description}</p>
+        figure.appendChild(image);
 
-        <button>Learn More</button>
-    `;
+        const address = document.createElement("address");
+        address.textContent = place.address;
 
-    grid.appendChild(card);
-});
+        const description = document.createElement("p");
+        description.textContent = place.description;
 
-/* Visit Message */
+        const button = document.createElement("button");
+        button.textContent = "Learn More";
+        button.title = `Learn more about ${place.name}`;
 
-const message = document.querySelector("#visit-message");
+        button.addEventListener("click", () => {
+            alert(`${place.name}\n${place.address}\n\n${place.description}`);
+        });
 
-const today = Date.now();
-const lastVisit = localStorage.getItem("lastVisit");
-
-if (!lastVisit) {
-
-    message.textContent =
-        "Welcome! Let us know if you have any questions.";
-
-} else {
-
-    const difference = today - Number(lastVisit);
-
-    const daysBetween =
-        Math.floor(difference / 86400000);
-
-    if (daysBetween < 1) {
-
-        message.textContent =
-            "Back so soon! Awesome!";
-
-    } else if (daysBetween === 1) {
-
-        message.textContent =
-            "You last visited 1 day ago.";
-
-    } else {
-
-        message.textContent =
-            `You last visited ${daysBetween} days ago.`;
-    }
+        card.append(heading, figure, address, description, button);
+        gallery.appendChild(card);
+    });
 }
 
-localStorage.setItem("lastVisit", today);
+function displayVisitMessage() {
+    const message = document.querySelector("#visit-message");
+    const now = Date.now();
+    const previousVisit = localStorage.getItem("lastVisit");
+
+    if (!previousVisit) {
+        message.textContent = "Welcome! Let us know if you have any questions.";
+    } else {
+        const difference = now - Number(previousVisit);
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+        if (days < 1) {
+            message.textContent = "Back so soon! Awesome!";
+        } else {
+            const dayWord = days === 1 ? "day" : "days";
+            message.textContent = `You last visited ${days} ${dayWord} ago.`;
+        }
+    }
+
+    localStorage.setItem("lastVisit", now);
+}
+
+function displayFooterInfo() {
+    document.querySelector("#current-year").textContent =
+        new Date().getFullYear();
+
+    document.querySelector("#last-modified").textContent =
+        document.lastModified;
+}
+
+displayPlaces();
+displayVisitMessage();
+displayFooterInfo();
