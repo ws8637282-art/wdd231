@@ -1,85 +1,125 @@
 
-const spotlightContainer = document.querySelector("#spotlight-container");
+const spotlightContainer = document.querySelector("#spotlights");
 
 async function getSpotlights() {
     try {
         const response = await fetch("data/members.json");
 
         if (!response.ok) {
-            throw new Error("Unable to load member data.");
+            throw new Error("Unable to load member information.");
         }
 
-        const members = await response.json();
+        const data = await response.json();
 
-        const eligibleMembers = members.filter(member =>
-            Number(member.membership) === 2 ||
-            Number(member.membership) === 3
+        // Support either a JSON array or an object containing members.
+        const members = Array.isArray(data) ? data : data.members;
+
+        if (!Array.isArray(members)) {
+            throw new Error("Invalid members JSON format.");
+        }
+
+        // Only Gold and Silver members.
+        const eligibleMembers = members.filter(member => {
+            const level = String(member.membershipLevel).toLowerCase();
+
+            return level === "gold" ||
+                   level === "silver" ||
+                   level === "2" ||
+                   level === "3";
+        });
+
+        if (eligibleMembers.length === 0) {
+            spotlightContainer.textContent =
+                "No Gold or Silver members are available.";
+            return;
+        }
+
+        // Randomly shuffle members.
+        const shuffledMembers = [...eligibleMembers];
+
+        for (let i = shuffledMembers.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [shuffledMembers[i], shuffledMembers[j]] =
+                [shuffledMembers[j], shuffledMembers[i]];
+        }
+
+        // Display two or three members.
+        const numberToDisplay = Math.min(
+            shuffledMembers.length,
+            Math.random() < 0.5 ? 2 : 3
         );
 
-        const shuffledMembers = [...eligibleMembers].sort(
-            () => Math.random() - 0.5
+        const selectedMembers = shuffledMembers.slice(
+            0,
+            numberToDisplay
         );
 
-        const selectedMembers = shuffledMembers.slice(0, 3);
+        spotlightContainer.innerHTML = "";
 
-        displaySpotlights(selectedMembers);
+        selectedMembers.forEach(member => {
+            const card = document.createElement("article");
+            card.classList.add("spotlight-card");
+
+            const name = document.createElement("h3");
+            name.textContent = member.name;
+
+            const logo = document.createElement("img");
+            logo.src = member.image;
+            logo.alt = `${member.name} logo`;
+            logo.loading = "lazy";
+
+            logo.onerror = () => {
+                logo.alt = "Company logo unavailable";
+            };
+
+            const phone = document.createElement("p");
+            phone.textContent = `Phone: ${member.phone}`;
+
+            const address = document.createElement("p");
+            address.textContent = `Address: ${member.address}`;
+
+            const website = document.createElement("a");
+
+            let websiteURL = member.website;
+
+            if (!/^https?:\/\//i.test(websiteURL)) {
+                websiteURL = `https://${websiteURL}`;
+            }
+
+            website.href = websiteURL;
+            website.textContent = "Visit Website";
+            website.target = "_blank";
+            website.rel = "noopener noreferrer";
+
+            const membership = document.createElement("p");
+            membership.classList.add("membership");
+
+            const level = String(member.membershipLevel).toLowerCase();
+
+            membership.textContent =
+                level === "gold" || level === "3"
+                    ? "Gold Member"
+                    : "Silver Member";
+
+            card.append(
+                logo,
+                name,
+                phone,
+                address,
+                website,
+                membership
+            );
+
+            spotlightContainer.appendChild(card);
+        });
 
     } catch (error) {
-        spotlightContainer.innerHTML =
-            "<p>Member spotlights are currently unavailable.</p>";
+        spotlightContainer.textContent =
+            "Business spotlights are currently unavailable.";
 
-        console.error("Spotlight error:", error);
-
-    } finally {
-        spotlightContainer.setAttribute("aria-busy", "false");
+        console.error("Spotlight Error:", error);
     }
-}
-
-function displaySpotlights(members) {
-    if (members.length === 0) {
-        spotlightContainer.innerHTML =
-            "<p>No Gold or Silver members are available.</p>";
-        return;
-    }
-
-    spotlightContainer.innerHTML = members.map(member => {
-        const membership =
-            Number(member.membership) === 3 ? "Gold" : "Silver";
-
-        return `
-            <article class="spotlight-card">
-
-                <img
-                    src="${member.image}"
-                    alt="${member.name} logo"
-                    loading="lazy"
-                    width="150"
-                    height="100"
-                >
-
-                <h3>${member.name}</h3>
-
-                <p>${member.address}</p>
-
-                <p>${member.phone}</p>
-
-                <p>
-                    <a
-                        href="${member.website}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Visit Website
-                    </a>
-                </p>
-
-                <p class="membership-level">
-                    ${membership} Member
-                </p>
-
-            </article>
-        `;
-    }).join("");
 }
 
 getSpotlights();
