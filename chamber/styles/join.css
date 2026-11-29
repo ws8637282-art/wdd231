@@ -372,3 +372,15 @@ dialog li {
         transition: none;
     }
 }
+
+/* =========================================
+   FIX GREEN CHAMBER LOGO SIZE
+========================================= */
+
+header img {
+    width: 70px;
+    height: 70px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
