@@ -13,6 +13,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
@@ -126,15 +127,17 @@
 
         .wireframe-placeholder {
             border: 2px dashed var(--palm-green);
-            padding: 2rem 1rem;
+            padding: 1rem;
             text-align: center;
             margin: 1rem 0;
             border-radius: 6px;
         }
 
         .wireframe-placeholder img {
+            display: block;
             max-width: 100%;
             height: auto;
+            margin: 0 auto;
         }
 
         footer {
@@ -174,6 +177,7 @@
 
     <main>
 
+        <!-- 1. SITE NAME -->
         <section>
             <h2>1. Site Name</h2>
 
@@ -192,6 +196,7 @@
             </p>
         </section>
 
+        <!-- 2. SITE PURPOSE -->
         <section>
             <h2>2. Site Purpose</h2>
 
@@ -211,6 +216,7 @@
             </p>
         </section>
 
+        <!-- 3. SCENARIOS -->
         <section>
             <h2>3. Scenarios</h2>
 
@@ -232,6 +238,7 @@
             </ul>
         </section>
 
+        <!-- 4. COLOR SCHEME -->
         <section>
             <h2>4. Color Scheme</h2>
 
@@ -259,6 +266,7 @@
             </div>
         </section>
 
+        <!-- 5. TYPOGRAPHY -->
         <section>
             <h2>5. Typography</h2>
 
@@ -269,6 +277,7 @@
 
             <div class="font-example">
                 <h3 class="poppins">Poppins - Headings</h3>
+
                 <p class="poppins">
                     This font will be used for the main title, section
                     headings, and navigation links.
@@ -277,6 +286,7 @@
 
             <div class="font-example">
                 <h3 class="roboto">Roboto - Body Text</h3>
+
                 <p class="roboto">
                     This font will be used for paragraphs, descriptions,
                     travel information, and other website content.
@@ -284,6 +294,7 @@
             </div>
         </section>
 
+        <!-- 6. WIREFRAME -->
         <section>
             <h2>6. Wireframe</h2>
 
@@ -296,36 +307,34 @@
 
             <div class="wireframe-note">
                 <strong>Important:</strong>
-                The wireframes must be created as your own black-and-white
-                sketches. They should show the structure of the homepage
-                without detailed colors or decorations.
+
+                The wireframes show the structure of the homepage
+                on mobile and desktop screens.
             </div>
 
             <div class="wireframe-container">
 
+                <!-- MOBILE WIREFRAME -->
                 <div>
                     <h3>Small Viewport (Mobile)</h3>
 
                     <div class="wireframe-placeholder">
-                        <p><strong>Add your mobile wireframe here</strong></p>
-                        <p>Header and menu</p>
-                        <p>Hero image and welcome message</p>
-                        <p>Popular places</p>
-                        <p>Travel tips</p>
-                        <p>Footer</p>
+                        <img
+                            src="images/wireframe-mobile.jpg"
+                            alt="Mobile wireframe showing the Samoa Travel Guide homepage layout"
+                            loading="lazy">
                     </div>
                 </div>
 
+                <!-- DESKTOP WIREFRAME -->
                 <div>
                     <h3>Large Viewport (Desktop)</h3>
 
                     <div class="wireframe-placeholder">
-                        <p><strong>Add your desktop wireframe here</strong></p>
-                        <p>Header and horizontal navigation</p>
-                        <p>Large hero image and welcome message</p>
-                        <p>Popular destinations in columns</p>
-                        <p>Travel information sections</p>
-                        <p>Footer</p>
+                        <img
+                            src="images/wireframe-desktop.jpg"
+                            alt="Desktop wireframe showing the Samoa Travel Guide homepage layout"
+                            loading="lazy">
                     </div>
                 </div>
 
