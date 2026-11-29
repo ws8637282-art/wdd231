@@ -1,5 +1,5 @@
 
-const API_KEY = "YOUR_API_KEY_HERE";
+const API_KEY = "232025099b40263696fc2357cef15b32";
 
 // Apia, Samoa
 const LATITUDE = -13.8333;
@@ -61,7 +61,6 @@ async function getForecast() {
 
         const data = await response.json();
 
-        // Group forecast readings by date.
         const dailyForecast = {};
 
         data.list.forEach(item => {
@@ -80,7 +79,6 @@ async function getForecast() {
             dailyForecast[date].icons.push(item.weather[0].icon);
         });
 
-        // Exclude today and get the next three days.
         const today = new Date().toLocaleDateString("en-CA", {
             timeZone: "Pacific/Apia"
         });
@@ -112,7 +110,6 @@ async function getForecast() {
                 Math.max(...day.temperatures)
             );
 
-            // Use the weather description closest to midday.
             const middayIndex = day.descriptions.length > 4 ? 4 : 0;
 
             const description = day.descriptions[middayIndex];
