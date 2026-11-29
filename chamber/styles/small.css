@@ -38,12 +38,11 @@
     color: #183b34;
 }
 
-/* DISCOVER GRID - SMALL SCREENS */
+/* SMALL SCREENS */
 
 .discover-grid {
     display: grid;
     grid-template-columns: 1fr;
-
     grid-template-areas:
         "card1"
         "card2"
@@ -53,7 +52,6 @@
         "card6"
         "card7"
         "card8";
-
     gap: 1.5rem;
     margin: 2rem 0;
 }
@@ -66,7 +64,17 @@
     border-radius: 10px;
     padding: 1.2rem;
     overflow: hidden;
+    min-width: 0;
 }
+
+.card1 { grid-area: card1; }
+.card2 { grid-area: card2; }
+.card3 { grid-area: card3; }
+.card4 { grid-area: card4; }
+.card5 { grid-area: card5; }
+.card6 { grid-area: card6; }
+.card7 { grid-area: card7; }
+.card8 { grid-area: card8; }
 
 .discover-card h2 {
     font-family: "Playfair Display", serif;
@@ -120,10 +128,8 @@
 /* MEDIUM SCREENS */
 
 @media screen and (min-width: 641px) {
-
     .discover-grid {
         grid-template-columns: repeat(2, 1fr);
-
         grid-template-areas:
             "card1 card1"
             "card2 card3"
@@ -131,28 +137,23 @@
             "card5 card6"
             "card7 card8";
     }
-
 }
 
 /* LARGE SCREENS */
 
 @media screen and (min-width: 1025px) {
-
     .discover-grid {
         grid-template-columns: repeat(4, 1fr);
-
         grid-template-areas:
             "card1 card1 card2 card3"
             "card4 card5 card2 card6"
             "card7 card5 card8 card8";
     }
-
 }
 
 /* HOVER EFFECT - DESKTOP ONLY */
 
 @media screen and (min-width: 641px) {
-
     .discover-card img {
         transition: transform 0.4s ease, opacity 0.4s ease;
     }
@@ -161,5 +162,11 @@
         transform: scale(1.06);
         opacity: 0.85;
     }
+}
 
+/* ACCESSIBILITY */
+
+.learn-more:focus-visible {
+    outline: 3px solid #527b65;
+    outline-offset: 3px;
 }
