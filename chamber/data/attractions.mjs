@@ -1,75 +1,76 @@
-
-export const discoverPlaces = [
-    {
-        id: "park",
-        name: "Community Park",
-        address: "1 Park Road, Plainside Valley",
-        description: "A peaceful outdoor space where visitors can relax and enjoy nature.",
-        detail: "Enjoy the green surroundings and spend time relaxing in this peaceful community space.",
-        image: "images/attraction1.webp",
-        alt: "Green community park"
-    },
-    {
-        id: "museum",
-        name: "Local Museum",
-        address: "2 History Street, Plainside Valley",
-        description: "Learn about the history, culture, and stories of the local community.",
-        detail: "Discover local history, interesting exhibits, and stories about the people of Plainside Valley.",
-        image: "images/attraction2.webp",
-        alt: "Local history museum"
-    },
-    {
-        id: "library",
-        name: "Town Library",
-        address: "3 Library Road, Plainside Valley",
-        description: "A welcoming place for reading, learning, and community activities.",
-        detail: "Visit the library to explore books, develop new skills, and take part in learning activities.",
-        image: "images/attraction3.webp",
-        alt: "Public library building"
-    },
-    {
-        id: "sports",
-        name: "Sports Centre",
-        address: "4 Sports Avenue, Plainside Valley",
-        description: "A place for sports, fitness, and community recreation.",
-        detail: "The sports centre provides a place for community members to enjoy sports and recreational activities.",
-        image: "images/attraction4.webp",
-        alt: "Community sports centre"
-    },
-    {
-        id: "market",
-        name: "Local Market",
-        address: "5 Market Street, Plainside Valley",
-        description: "Explore local products, food, and small businesses.",
-        detail: "Discover local products and support small businesses while enjoying the community market.",
-        image: "images/attraction5.webp",
-        alt: "Local outdoor market"
-    },
-    {
-        id: "culture",
-        name: "Cultural Centre",
-        address: "6 Culture Road, Plainside Valley",
-        description: "Discover local traditions, arts, and cultural activities.",
-        detail: "Learn more about the community's traditions, creative arts, and cultural activities.",
-        image: "images/attraction6.webp",
-        alt: "Cultural centre"
-    },
-    {
-        id: "nature",
-        name: "Nature Reserve",
-        address: "7 Nature Lane, Plainside Valley",
-        description: "Enjoy the natural environment and peaceful outdoor surroundings.",
-        detail: "Explore the natural surroundings and appreciate the peaceful environment.",
-        image: "images/attraction7.webp",
-        alt: "Natural green reserve"
-    },
-    {
-        id: "hall",
-        name: "Community Hall",
-        address: "8 Community Road, Plainside Valley",
-        description: "A gathering place for meetings, celebrations, and local events.",
-        detail: "The community hall provides a space for local gatherings, meetings, celebrations, and events.",
-        image: "images/attraction8.webp",
-        alt: "Community hall building"
-    }
+const discoverPlaces = [
+  {
+    id: "museum",
+    name: "White River Valley Museum",
+    address: "918 H Street SE, Auburn, WA 98002",
+    description: "Explore the history and culture of the White River Valley through local exhibits, photographs, and artifacts.",
+    detail: "The museum shares stories of the area's communities and changing landscape. Confirm current admission and opening hours before your visit.",
+    image: "https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=300&h=200&q=65&fm=webp",
+    alt: "Historic architecture in a leafy setting"
+  },
+  {
+    id: "park",
+    name: "Les Gove Park",
+    address: "910 9th Street SE, Auburn, WA 98002",
+    description: "A welcoming community park with open lawns, play areas, walking paths, and space for neighborhood events.",
+    detail: "The park is close to community amenities and makes an easy stop for families and visitors exploring Auburn.",
+    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=300&h=200&q=65&fm=webp",
+    alt: "Green parkland framed by distant hills"
+  },
+  {
+    id: "nature",
+    name: "Auburn Environmental Park",
+    address: "Auburn, WA 98001",
+    description: "A restored wetland and open-space area where visitors can enjoy local wildlife and the landscape of the Green River Valley.",
+    detail: "Bring binoculars for birdwatching and stay on marked paths to protect sensitive habitat.",
+    image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=300&h=200&q=65&fm=webp",
+    alt: "Quiet lake and natural landscape"
+  },
+  {
+    id: "trail",
+    name: "Green River Trail",
+    address: "Access points along the Green River, Auburn, WA",
+    description: "Enjoy a paved multi-use trail through river landscapes, connecting neighborhoods and outdoor recreation areas.",
+    detail: "Trail conditions and access can vary. Share the path, observe posted rules, and check local guidance before setting out.",
+    image: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=300&h=200&q=65&fm=webp",
+    alt: "A forest trail surrounded by trees"
+  },
+  {
+    id: "race",
+    name: "Emerald Downs",
+    address: "2300 Ron Crockett Drive, Auburn, WA 98001",
+    description: "A regional thoroughbred horse-racing venue that hosts live racing and special events during its season.",
+    detail: "Race dates, admission, and event schedules are seasonal; check the venue's official site before planning a visit.",
+    image: "https://images.unsplash.com/photo-1534307672102-33b9c9b5b452?auto=format&fit=crop&w=300&h=200&q=65&fm=webp",
+    alt: "Horse running on a racetrack"
+  },
+  {
+    id: "garden",
+    name: "Soos Creek Botanical Garden",
+    address: "29308 132nd Avenue SE, Auburn, WA 98092",
+    description: "A peaceful garden destination with a variety of cultivated plants and seasonal color in a woodland setting.",
+    detail: "Garden access and visiting opportunities may be seasonal or event-based. Verify visitor information before traveling.",
+    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=300&h=200&q=65&fm=webp",
+    alt: "A lush garden with a variety of green plants"
+  },
+  {
+    id: "campus",
+    name: "Green River College",
+    address: "12401 SE 320th Street, Auburn, WA 98092",
+    description: "A local college campus offering education, community programs, and cultural and learning opportunities.",
+    detail: "The campus is a major education resource for the region. Visit the college website for public events and campus access details.",
+    image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=300&h=200&q=65&fm=webp",
+    alt: "A college campus building surrounded by trees"
+  },
+  {
+    id: "river",
+    name: "Flaming Geyser State Park",
+    address: "23700 SE Flaming Geyser Road, Auburn, WA 98092",
+    description: "A riverside state park offering trails, picnic spots, and access to outdoor recreation along the Green River.",
+    detail: "A Washington State Parks pass may be required. Check current park alerts, facilities, and access information before visiting.",
+    image: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=300&h=200&q=65&fm=webp",
+    alt: "A wooded riverside landscape"
+  }
 ];
+
+export { discoverPlaces 
