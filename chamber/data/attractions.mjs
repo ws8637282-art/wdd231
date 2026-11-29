@@ -1,4 +1,5 @@
-export const attractions = [
+
+const discoverPlaces = [
   {
     id: "museum",
     name: "White River Valley Museum",
@@ -72,3 +73,5 @@ export const attractions = [
     alt: "A wooded riverside landscape"
   }
 ];
+
+export { discoverPlaces };
