@@ -1,57 +1,204 @@
-/* Membership application and confirmation pages */
-.join-layout { display: grid; gap: 2rem; padding: 0 0 3.5rem; }
-.application-section, .membership-aside { min-width: 0; }
-.application-section h2, .membership-aside h2, .confirmation-card h2 { margin: .25rem 0 .7rem; font-size: 1.75rem; }
-.form-intro, .levels-intro { margin: 0 0 1.2rem; color: var(--muted); }
-.join-form { display: grid; gap: 1rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
-.join-form label { display: grid; gap: .35rem; color: var(--ink); font-size: .92rem; font-weight: 700; }
-.join-form label > span { color: #875b16; }
-.join-form input:not([type="hidden"]), .join-form select, .join-form textarea { width: 100%; min-height: 46px; padding: .7rem .75rem; border: 1px solid #87958d; border-radius: 6px; color: var(--ink); background: white; font: inherit; font-weight: 400; }
-.join-form textarea { min-height: 130px; resize: vertical; }
-.join-form input:focus-visible, .join-form select:focus-visible, .join-form textarea:focus-visible, .submit-button:focus-visible, .modal-link:focus-visible, .dialog-close:focus-visible, .confirmation-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.submit-button { min-height: 50px; padding: .75rem 1rem; border: 0; border-radius: 6px; color: white; background: var(--forest); font: inherit; font-weight: 700; cursor: pointer; }
-.submit-button:hover { background: var(--forest-deep); }
-.membership-cards { display: grid; gap: 1rem; }
-.level-card { --level-accent: var(--forest); position: relative; overflow: hidden; padding: 1.2rem; border: 1px solid var(--line); border-top: 4px solid var(--level-accent); border-radius: 10px; background: var(--paper); box-shadow: var(--shadow); opacity: 0; animation: card-arrive .65s ease-out forwards; }
-.level-card:nth-child(2) { animation-delay: .12s; }
-.level-card:nth-child(3) { animation-delay: .24s; }
-.level-card:nth-child(4) { animation-delay: .36s; }
-.level-np { --level-accent: #607d67; }
-.level-bronze { --level-accent: #9a5c2e; }
-.level-silver { --level-accent: #657887; }
-.level-gold { --level-accent: #a87919; }
-.level-price { margin: 0 0 .3rem; color: var(--level-accent); font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.level-card h3 { margin: 0 0 .5rem; font-size: 1.35rem; }
-.level-card > p:not(.level-price) { margin: 0 0 .9rem; color: var(--muted); font-size: .92rem; }
-.modal-link { display: inline-block; padding: .25rem 0; color: var(--forest); font-weight: 700; text-underline-offset: .2em; }
-.benefit-dialog { width: min(92vw, 520px); max-height: min(85vh, 680px); padding: 0; border: 0; border-radius: 12px; color: var(--ink); background: var(--paper); box-shadow: 0 20px 70px rgb(0 0 0 / 28%); }
-.benefit-dialog::backdrop { background: rgb(16 43 38 / 68%); }
-.dialog-content { position: relative; padding: 2rem; }
-.dialog-content h2 { max-width: 90%; margin: .3rem 0 .75rem; font-size: 1.8rem; }
-.dialog-content > p:not(.eyebrow) { color: var(--muted); }
-.dialog-content li { margin-block: .45rem; }
-.dialog-close { position: absolute; top: .8rem; right: .8rem; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; color: var(--forest); background: white; font-size: 1.7rem; line-height: 1; cursor: pointer; }
-.confirmation-card { max-width: 760px; margin: 0 auto 4rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
-.application-summary { margin: 1.5rem 0; }
-.application-summary > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
-.application-summary dt { color: var(--muted); font-weight: 700; }
-.application-summary dd { margin: 0; overflow-wrap: anywhere; }
-.confirmation-link { display: inline-block; margin-top: .5rem; padding: .75rem 1rem; border-radius: 6px; color: white; font-weight: 700; text-decoration: none; }
-.confirmation-link:hover { color: white; background: var(--forest-deep); }
-@keyframes card-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media (min-width: 680px) {
-  .join-layout { grid-template-columns: minmax(0, 1.2fr) minmax(270px, .8fr); gap: 2rem; align-items: start; }
-  .join-form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1.5rem; }
-  .join-form label:nth-of-type(3), .join-form label:nth-of-type(6), .join-form label:nth-of-type(7), .join-form label:nth-of-type(8), .submit-button { grid-column: 1 / -1; }
-  .membership-cards { gap: .9rem; }
-  .level-card { padding: 1rem; }
+
+/* JOIN PAGE */
+
+* {
+    box-sizing: border-box;
 }
-@media (min-width: 980px) {
-  .join-layout { grid-template-columns: minmax(0, 1.3fr) minmax(330px, .7fr); gap: 3rem; padding-bottom: 4rem; }
-  .membership-cards { gap: 1rem; }
-  .level-card { padding: 1.25rem; }
+
+.join-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
 }
+
+.join-main h1 {
+    text-align: center;
+    color: #183b34;
+}
+
+.intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+}
+
+.join-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.form-section,
+.membership-section {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-section h2,
+.membership-section h2 {
+    color: #183b34;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #777;
+    border-radius: 5px;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid #0077b6;
+    outline-offset: 2px;
+}
+
+input[type="submit"] {
+    background: #183b34;
+    color: #ffffff;
+    border: none;
+    padding: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+input[type="submit"]:hover {
+    background: #28594e;
+}
+
+/* MEMBERSHIP CARDS */
+
+.membership-cards {
+    display: grid;
+    gap: 1rem;
+}
+
+.membership-card {
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #d5d5d5;
+    background: #f4f7f5;
+    animation: cardEntrance 0.8s ease both;
+}
+
+.membership-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.membership-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.membership-card:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+.membership-card h3 {
+    color: #183b34;
+}
+
+.membership-card a {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    background: #183b34;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.membership-card a:hover {
+    background: #0077b6;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MODALS */
+
+dialog {
+    width: min(90%, 450px);
+    border: none;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+dialog h2 {
+    color: #183b34;
+}
+
+dialog li {
+    margin-bottom: 0.7rem;
+}
+
+.close-modal {
+    background: #183b34;
+    color: #ffffff;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    background: #0077b6;
+}
+
+/* TABLET AND DESKTOP */
+
+@media screen and (min-width: 700px) {
+    .join-layout {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+    }
+
+    .membership-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (min-width: 1000px) {
+    .membership-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; }
-  .level-card { opacity: 1; animation: none; }
+    .membership-card {
+        animation: none;
+    }
 }
