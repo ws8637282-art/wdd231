@@ -14,7 +14,9 @@
     <!-- OPEN GRAPH META TAGS -->
     <meta property="og:title" content="Join Plainside Valley Chamber of Commerce">
     <meta property="og:description" content="Become a member of Plainside Valley Chamber of Commerce and connect with local businesses and community opportunities.">
-    <meta property="og:image" content="https://ws8637282-art.github.io/wdd231/chamber/images/logo.svg">
+    <meta property="og:image" content="https://ws8637282-art.github.io/wdd231/chamber/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://ws8637282-art.github.io/wdd231/chamber/join.html">
     <meta property="og:type" content="website">
 
@@ -31,16 +33,20 @@
 
     <!-- JAVASCRIPT -->
     <script src="scripts/join.js" defer></script>
+
 </head>
 
 <body>
 
     <header>
+
         <div class="header-content">
+
             <a href="index.html" class="brand">
                 <img src="images/logo.svg" alt="">
                 <span>Plainside Valley Chamber of Commerce</span>
             </a>
+
         </div>
 
         <nav>
@@ -51,6 +57,7 @@
                 <li><a href="join.html" class="active" aria-current="page">Join</a></li>
             </ul>
         </nav>
+
     </header>
 
     <main class="join-main">
@@ -67,6 +74,7 @@
 
             <!-- MEMBERSHIP APPLICATION FORM -->
             <section class="form-section">
+
                 <h2>Membership Application Form</h2>
 
                 <form method="get" action="thankyou.html">
@@ -167,96 +175,133 @@
                     <input type="submit" value="Submit Membership Application">
 
                 </form>
+
             </section>
 
             <!-- MEMBERSHIP LEVELS -->
             <aside class="membership-section">
 
                 <h2>Membership Levels</h2>
+
                 <p>Choose the membership that best suits your business.</p>
 
                 <div class="membership-cards">
 
                     <article class="membership-card np-card">
+
                         <h3>NP Membership</h3>
+
                         <p>Free membership for nonprofit organizations.</p>
+
                         <a href="#npModal" class="modal-link" data-modal="npModal">
                             View Benefits
                         </a>
+
                     </article>
 
                     <article class="membership-card bronze-card">
+
                         <h3>Bronze Membership</h3>
+
                         <p>A great starting point for small businesses.</p>
+
                         <a href="#bronzeModal" class="modal-link" data-modal="bronzeModal">
                             View Benefits
                         </a>
+
                     </article>
 
                     <article class="membership-card silver-card">
+
                         <h3>Silver Membership</h3>
+
                         <p>More opportunities to promote your business.</p>
+
                         <a href="#silverModal" class="modal-link" data-modal="silverModal">
                             View Benefits
                         </a>
+
                     </article>
 
                     <article class="membership-card gold-card">
+
                         <h3>Gold Membership</h3>
+
                         <p>Premium benefits and business exposure.</p>
+
                         <a href="#goldModal" class="modal-link" data-modal="goldModal">
                             View Benefits
                         </a>
+
                     </article>
 
                 </div>
+
             </aside>
 
         </div>
 
         <!-- NP MEMBERSHIP MODAL -->
-        <dialog id="npModal">
-            <h2>NP Membership Benefits</h2>
+        <dialog id="npModal" aria-labelledby="npTitle">
+
+            <h2 id="npTitle">NP Membership Benefits</h2>
+
             <p><strong>Cost:</strong> Free</p>
+
             <ul>
                 <li>Access to chamber networking events.</li>
                 <li>Community event information.</li>
                 <li>Nonprofit organization support.</li>
                 <li>Basic business directory listing.</li>
             </ul>
+
             <button type="button" class="close-modal">Close</button>
+
         </dialog>
 
         <!-- BRONZE MEMBERSHIP MODAL -->
-        <dialog id="bronzeModal">
-            <h2>Bronze Membership Benefits</h2>
+        <dialog id="bronzeModal" aria-labelledby="bronzeTitle">
+
+            <h2 id="bronzeTitle">Bronze Membership Benefits</h2>
+
             <p><strong>Cost:</strong> $100 per year</p>
+
             <ul>
                 <li>All NP membership benefits.</li>
                 <li>Business directory listing.</li>
                 <li>Networking event discounts.</li>
                 <li>Access to business workshops.</li>
             </ul>
+
             <button type="button" class="close-modal">Close</button>
+
         </dialog>
 
         <!-- SILVER MEMBERSHIP MODAL -->
-        <dialog id="silverModal">
-            <h2>Silver Membership Benefits</h2>
+        <dialog id="silverModal" aria-labelledby="silverTitle">
+
+            <h2 id="silverTitle">Silver Membership Benefits</h2>
+
             <p><strong>Cost:</strong> $200 per year</p>
+
             <ul>
                 <li>All Bronze membership benefits.</li>
                 <li>Business spotlight opportunities.</li>
                 <li>Special event discounts.</li>
                 <li>Additional advertising opportunities.</li>
             </ul>
+
             <button type="button" class="close-modal">Close</button>
+
         </dialog>
 
         <!-- GOLD MEMBERSHIP MODAL -->
-        <dialog id="goldModal">
-            <h2>Gold Membership Benefits</h2>
+        <dialog id="goldModal" aria-labelledby="goldTitle">
+
+            <h2 id="goldTitle">Gold Membership Benefits</h2>
+
             <p><strong>Cost:</strong> $350 per year</p>
+
             <ul>
                 <li>All Silver membership benefits.</li>
                 <li>Premium homepage business spotlight.</li>
@@ -264,18 +309,26 @@
                 <li>Exclusive networking events.</li>
                 <li>Priority business training opportunities.</li>
             </ul>
+
             <button type="button" class="close-modal">Close</button>
+
         </dialog>
 
     </main>
 
     <!-- FOOTER -->
     <footer>
+
         <p>Plainside Valley Chamber of Commerce</p>
+
         <p>Supporting local businesses and building our community.</p>
+
         <p>&copy; <span id="currentYear"></span> Plainside Valley Chamber of Commerce</p>
+
         <p>Whitney Carleen Snyder | WDD231</p>
+
     </footer>
 
 </body>
+
 </html>
