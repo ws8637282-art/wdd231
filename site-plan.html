@@ -4,19 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Whitney Carleen Snyder">
-    <meta name="description" content="Website plan for the Samoa Travel Guide, sharing places, travel tips, culture and travel information about Samoa.">
-    <title>Samoa Travel Guide | Website Plan</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <meta name="description" content="Website plan for Samoa Travel Guide, a website that helps visitors explore Samoa, discover attractions, and learn about Samoan culture.">
+
+    <meta name="author" content="Whitney Carleen Snyder">
+
+    <title>Website Plan | Samoa Travel Guide</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --ocean-blue: #0077B6;
             --sand-beige: #F4E1C1;
             --palm-green: #2D6A4F;
-            --dark-text: #222222;
-            --white: #ffffff;
+            --dark-text: #18324A;
+            --white: #FFFFFF;
         }
 
         * {
@@ -25,119 +30,135 @@
 
         body {
             margin: 0;
-            padding: 20px;
+            font-family: 'Roboto', sans-serif;
             background-color: var(--sand-beige);
             color: var(--dark-text);
-            font-family: 'Roboto', sans-serif;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         header {
             background-color: var(--ocean-blue);
             color: var(--white);
             text-align: center;
-            padding: 30px 15px;
+            padding: 2rem 1rem;
         }
 
         header h1 {
             font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        header p {
+            margin-bottom: 0;
         }
 
         main {
             max-width: 900px;
-            margin: 25px auto;
+            margin: 2rem auto;
+            padding: 0 1rem;
         }
 
         section {
             background-color: var(--white);
-            margin-bottom: 25px;
-            padding: 25px;
-            border-radius: 8px;
-            border-top: 5px solid var(--palm-green);
-        }
-
-        h2, h3 {
-            font-family: 'Poppins', sans-serif;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
         }
 
         h2 {
+            font-family: 'Poppins', sans-serif;
             color: var(--ocean-blue);
-            border-bottom: 2px solid var(--sand-beige);
-            padding-bottom: 8px;
+            border-bottom: 3px solid var(--palm-green);
+            padding-bottom: 0.5rem;
         }
 
         h3 {
+            font-family: 'Poppins', sans-serif;
             color: var(--palm-green);
         }
 
-        a {
-            color: var(--ocean-blue);
+        ul {
+            padding-left: 1.5rem;
         }
 
         .color-box {
-            padding: 18px;
-            margin: 15px 0;
+            padding: 1rem;
+            margin: 0.7rem 0;
             border-radius: 6px;
         }
 
         .ocean {
-            background-color: #0077B6;
-            color: white;
+            background-color: var(--ocean-blue);
+            color: var(--white);
         }
 
         .sand {
-            background-color: #F4E1C1;
-            color: #222222;
-            border: 1px solid #b9a98d;
+            background-color: var(--sand-beige);
+            color: var(--dark-text);
         }
 
         .palm {
-            background-color: #2D6A4F;
-            color: white;
+            background-color: var(--palm-green);
+            color: var(--white);
         }
 
-        .font-sample {
-            padding: 15px;
-            margin: 15px 0;
+        .font-example {
+            padding: 1rem;
             background-color: var(--sand-beige);
+            margin-bottom: 1rem;
             border-radius: 6px;
         }
 
-        .poppins-sample {
+        .poppins {
             font-family: 'Poppins', sans-serif;
         }
 
-        .roboto-sample {
+        .roboto {
             font-family: 'Roboto', sans-serif;
         }
 
-        .open-sans-sample {
-            font-family: 'Open Sans', sans-serif;
+        .wireframe-note {
+            background-color: var(--sand-beige);
+            padding: 1rem;
+            border-left: 5px solid var(--palm-green);
+            border-radius: 5px;
         }
 
-        .wireframe-note {
+        .wireframe-placeholder {
             border: 2px dashed var(--palm-green);
-            padding: 20px;
+            padding: 2rem 1rem;
             text-align: center;
-            background-color: var(--sand-beige);
-            margin-top: 15px;
+            margin: 1rem 0;
+            border-radius: 6px;
+        }
+
+        .wireframe-placeholder img {
+            max-width: 100%;
+            height: auto;
         }
 
         footer {
-            background-color: var(--ocean-blue);
-            color: white;
+            background-color: var(--palm-green);
+            color: var(--white);
             text-align: center;
-            padding: 20px;
-            font-family: 'Open Sans', sans-serif;
+            padding: 1.5rem;
+            margin-top: 2rem;
         }
 
         @media screen and (min-width: 700px) {
-            body {
-                padding: 30px;
+            main {
+                padding: 0 2rem;
             }
 
             section {
-                padding: 30px;
+                padding: 2rem;
+            }
+
+            .wireframe-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+                align-items: start;
             }
         }
     </style>
@@ -147,7 +168,8 @@
 
     <header>
         <h1>Samoa Travel Guide</h1>
-        <p>Website Planning Document | WDD 231</p>
+        <p>Website Planning Document</p>
+        <p>Prepared by Whitney Carleen Snyder</p>
     </header>
 
     <main>
@@ -159,37 +181,54 @@
 
             <p>
                 I selected the name Samoa Travel Guide because it clearly
-                communicates that the website provides travel-related
-                information about Samoa. It is simple, easy to understand,
-                and helps visitors know what the website is about.
+                represents a website that helps people discover and explore
+                Samoa. The name is simple, easy to remember, and tells visitors
+                what the website is about.
             </p>
 
-            <p><strong>Optional domain:</strong> samoa-travel-guide.com</p>
+            <p>
+                <strong>Optional domain:</strong>
+                samoa-travel-guide.com
+            </p>
         </section>
 
         <section>
             <h2>2. Site Purpose</h2>
 
             <p>
-                The purpose of the Samoa Travel Guide website is to help
-                visitors explore and plan trips to Samoa. The website
-                will provide information about tourist attractions,
-                accommodations, cultural activities, transportation,
-                events, and travel tips. It will help visitors discover
-                places to visit and learn more about Samoa.
+                The purpose of Samoa Travel Guide is to help visitors learn
+                about Samoa and plan their trips. The website will provide
+                information about popular tourist attractions, beautiful
+                beaches, waterfalls, accommodations, transportation, and
+                Samoan culture.
+            </p>
+
+            <p>
+                It will also share travel tips, local activities, and
+                information about places to visit. The website aims to make
+                it easier for tourists and local visitors to discover
+                interesting places in Samoa.
             </p>
         </section>
 
         <section>
             <h2>3. Scenarios</h2>
 
-            <p>These are questions that visitors may ask when using the website:</p>
+            <p>
+                These are some questions that visitors might ask when
+                using the Samoa Travel Guide website:
+            </p>
 
             <ul>
-                <li>What are the best places to visit in Samoa during a family vacation?</li>
-                <li>Where can I find hotels and transportation information?</li>
-                <li>What cultural activities are available for visitors?</li>
-                <li>How can I contact local tourism services?</li>
+                <li>What are the best tourist attractions to visit in Samoa?</li>
+
+                <li>Where can I find information about hotels and accommodation in Samoa?</li>
+
+                <li>What are some popular Samoan cultural activities and traditions?</li>
+
+                <li>What are the best beaches and waterfalls to visit in Samoa?</li>
+
+                <li>Where can I find travel tips and transportation information?</li>
             </ul>
         </section>
 
@@ -197,71 +236,50 @@
             <h2>4. Color Scheme</h2>
 
             <p>
-                The website will use ocean blue, sand beige, and palm green.
-                These colors represent the ocean, beaches, and nature of Samoa.
+                The website will use colors inspired by Samoa's beautiful
+                ocean, beaches, and natural environment. These colors will
+                help create a welcoming and relaxing design.
             </p>
 
+            <h3>Selected Colors</h3>
+
             <div class="color-box ocean">
-                <h3 style="color: white;">Ocean Blue - #0077B6</h3>
-                <p>
-                    Used for headings, navigation, buttons, and the footer.
-                </p>
+                <strong>Ocean Blue - #0077B6</strong>
+                <p>Used for the header, main headings, navigation, and important links.</p>
             </div>
 
             <div class="color-box sand">
-                <h3>Sand Beige - #F4E1C1</h3>
-                <p>
-                    Used for page backgrounds and content areas.
-                </p>
+                <strong>Sand Beige - #F4E1C1</strong>
+                <p>Used for the main page background and selected content areas.</p>
             </div>
 
             <div class="color-box palm">
-                <h3 style="color: white;">Palm Green - #2D6A4F</h3>
-                <p>
-                    Used for highlights, accents, borders, and decorative elements.
-                </p>
+                <strong>Palm Green - #2D6A4F</strong>
+                <p>Used for accents, section borders, buttons, and the footer.</p>
             </div>
         </section>
 
         <section>
             <h2>5. Typography</h2>
 
-            <h3>Poppins</h3>
-
             <p>
-                Poppins will be used for headings, titles, and navigation.
-                It gives the website a clean and modern appearance.
+                The website will use two fonts to make the content easy
+                to read and the headings attractive.
             </p>
 
-            <div class="font-sample poppins-sample">
-                <h2>Poppins Example Heading</h2>
-                <p>This text demonstrates the Poppins font.</p>
-            </div>
-
-            <h3>Roboto</h3>
-
-            <p>
-                Roboto will be used for body text and paragraphs
-                because it is easy to read.
-            </p>
-
-            <div class="font-sample roboto-sample">
-                <p>
-                    This is an example of body text using Roboto.
-                    Visitors can read travel information clearly.
+            <div class="font-example">
+                <h3 class="poppins">Poppins - Headings</h3>
+                <p class="poppins">
+                    This font will be used for the main title, section
+                    headings, and navigation links.
                 </p>
             </div>
 
-            <h3>Open Sans</h3>
-
-            <p>
-                Open Sans will be used for footer text and supporting
-                information throughout the website.
-            </p>
-
-            <div class="font-sample open-sans-sample">
-                <p>
-                    This is an example of supporting text using Open Sans.
+            <div class="font-example">
+                <h3 class="roboto">Roboto - Body Text</h3>
+                <p class="roboto">
+                    This font will be used for paragraphs, descriptions,
+                    travel information, and other website content.
                 </p>
             </div>
         </section>
@@ -270,52 +288,55 @@
             <h2>6. Wireframe</h2>
 
             <p>
-                The wireframes will show the layout of the Samoa Travel Guide
-                home page on a small screen and a large screen. They will
-                show how the navigation, images, content, travel information,
-                and footer will be arranged.
-            </p>
-
-            <h3>Small Viewport (Mobile)</h3>
-
-            <p>
-                The mobile layout will arrange the content vertically.
-                Visitors will see the logo, navigation, hero image,
-                welcome section, popular places, travel tips,
-                contact information, and footer.
+                The wireframe will show the planned layout of the Samoa
+                Travel Guide homepage on both small and large screens.
+                It will help organize the website content before
+                developing the actual pages.
             </p>
 
             <div class="wireframe-note">
-                <p><strong>My Small Viewport Wireframe</strong></p>
-                <p>
-                    My hand-drawn mobile wireframe will be inserted here
-                    after I complete my sketch.
-                </p>
+                <strong>Important:</strong>
+                The wireframes must be created as your own black-and-white
+                sketches. They should show the structure of the homepage
+                without detailed colors or decorations.
             </div>
 
-            <h3>Large Viewport (Desktop)</h3>
+            <div class="wireframe-container">
 
-            <p>
-                The desktop layout will display the navigation across the top,
-                a large hero image, a welcome section, popular places arranged
-                in columns, travel tips, contact information, and footer.
-            </p>
+                <div>
+                    <h3>Small Viewport (Mobile)</h3>
 
-            <div class="wireframe-note">
-                <p><strong>My Large Viewport Wireframe</strong></p>
-                <p>
-                    My hand-drawn desktop wireframe will be inserted here
-                    after I complete my sketch.
-                </p>
+                    <div class="wireframe-placeholder">
+                        <p><strong>Add your mobile wireframe here</strong></p>
+                        <p>Header and menu</p>
+                        <p>Hero image and welcome message</p>
+                        <p>Popular places</p>
+                        <p>Travel tips</p>
+                        <p>Footer</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Large Viewport (Desktop)</h3>
+
+                    <div class="wireframe-placeholder">
+                        <p><strong>Add your desktop wireframe here</strong></p>
+                        <p>Header and horizontal navigation</p>
+                        <p>Large hero image and welcome message</p>
+                        <p>Popular destinations in columns</p>
+                        <p>Travel information sections</p>
+                        <p>Footer</p>
+                    </div>
+                </div>
+
             </div>
         </section>
 
     </main>
 
     <footer>
-        <p>Samoa Travel Guide | WDD 231</p>
-        <p>Whitney Carleen Snyder</p>
-        <p>&copy; 2026 Samoa Travel Guide</p>
+        <p>&copy; 2026 Samoa Travel Guide | Whitney Carleen Snyder</p>
+        <p>WDD231 - Web Frontend Development I</p>
     </footer>
 
 </body>
