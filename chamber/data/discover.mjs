@@ -1,50 +1,59 @@
-export const attractions = [
-  {
-    name: "Central City Park",
-    address: "123 Main Street",
-    image: "images/park.webp",
-    description: "A beautiful public park with walking trails, playgrounds, and picnic areas."
-  },
-  {
-    name: "Heritage Museum",
-    address: "45 History Avenue",
-    image: "images/museum.webp",
-    description: "Learn about the area's rich history through artifacts and exhibits."
-  },
-  {
-    name: "River Walk",
-    address: "200 Riverside Drive",
-    image: "images/riverwalk.webp",
-    description: "Scenic walking paths along the river with excellent photography opportunities."
-  },
-  {
-    name: "Farmers Market",
-    address: "101 Market Street",
-    image: "images/market.webp",
-    description: "Fresh produce, local crafts, and food vendors every weekend."
-  },
-  {
-    name: "City Library",
-    address: "80 Knowledge Road",
-    image: "images/library.webp",
-    description: "A modern library offering community programs and educational resources."
-  },
-  {
-    name: "Community Sports Center",
-    address: "15 Athletic Way",
-    image: "images/sports.webp",
-    description: "Sports facilities, fitness programs, and local events for all ages."
-  },
-  {
-    name: "Lakeside Recreation Area",
-    address: "500 Lake Drive",
-    image: "images/lake.webp",
-    description: "Popular destination for kayaking, fishing, and family recreation."
-  },
-  {
-    name: "Downtown Shopping District",
-    address: "Market Square",
-    image: "images/shopping.webp",
-    description: "A vibrant business district featuring local shops and restaurants."
-  }
+
+export const discoverPlaces = [
+    {
+        name: "Community Park",
+        address: "1 Park Road, Plainside Valley",
+        description: "A peaceful outdoor space where visitors can relax and enjoy nature.",
+        image: "images/place1.webp",
+        alt: "Green community park"
+    },
+    {
+        name: "Local Museum",
+        address: "2 History Street, Plainside Valley",
+        description: "Learn about the history, culture, and stories of the local community.",
+        image: "images/place2.webp",
+        alt: "Local history museum"
+    },
+    {
+        name: "Town Library",
+        address: "3 Library Road, Plainside Valley",
+        description: "A welcoming place for reading, learning, and community activities.",
+        image: "images/place3.webp",
+        alt: "Public library building"
+    },
+    {
+        name: "Sports Centre",
+        address: "4 Sports Avenue, Plainside Valley",
+        description: "A place for sports, fitness, and community recreation.",
+        image: "images/place4.webp",
+        alt: "Community sports centre"
+    },
+    {
+        name: "Local Market",
+        address: "5 Market Street, Plainside Valley",
+        description: "Explore local products, food, and small businesses.",
+        image: "images/place5.webp",
+        alt: "Local outdoor market"
+    },
+    {
+        name: "Cultural Centre",
+        address: "6 Culture Road, Plainside Valley",
+        description: "Discover local traditions, arts, and cultural activities.",
+        image: "images/place6.webp",
+        alt: "Cultural centre"
+    },
+    {
+        name: "Nature Reserve",
+        address: "7 Nature Lane, Plainside Valley",
+        description: "Enjoy the natural environment and peaceful outdoor surroundings.",
+        image: "images/place7.webp",
+        alt: "Natural green reserve"
+    },
+    {
+        name: "Community Hall",
+        address: "8 Community Road, Plainside Valley",
+        description: "A gathering place for meetings, celebrations, and local events.",
+        image: "images/place8.webp",
+        alt: "Community hall building"
+    }
 ];
