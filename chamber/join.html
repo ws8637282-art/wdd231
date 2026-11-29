@@ -1,26 +1,44 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Apply for membership with Plainside Valley Chamber of Commerce.">
+
+    <meta name="description" content="Apply for membership with Plainside Valley Chamber of Commerce. Explore membership levels, connect with local businesses, and grow your business network.">
     <meta name="author" content="Whitney Carleen Snyder">
+
     <title>Join | Plainside Valley Chamber of Commerce</title>
 
+    <!-- OPEN GRAPH META TAGS -->
+    <meta property="og:title" content="Join Plainside Valley Chamber of Commerce">
+    <meta property="og:description" content="Become a member of Plainside Valley Chamber of Commerce and connect with local businesses and community opportunities.">
+    <meta property="og:image" content="https://ws8637282-art.github.io/wdd231/chamber/images/logo.svg">
+    <meta property="og:url" content="https://ws8637282-art.github.io/wdd231/chamber/join.html">
+    <meta property="og:type" content="website">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- FAVICON AND CSS -->
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/join.css">
 
+    <!-- JAVASCRIPT -->
     <script src="scripts/join.js" defer></script>
 </head>
 
 <body>
+
     <header>
         <div class="header-content">
             <a href="index.html" class="brand">
-                <img src="images/logo.svg" alt="Plainside Valley Chamber logo">
+                <img src="images/logo.svg" alt="">
                 <span>Plainside Valley Chamber of Commerce</span>
             </a>
         </div>
@@ -36,7 +54,9 @@
     </header>
 
     <main class="join-main">
+
         <h1>Join Our Chamber</h1>
+
         <p class="intro">
             Become a member of Plainside Valley Chamber of Commerce.
             Connect with local businesses, grow your network, and discover
@@ -45,6 +65,7 @@
 
         <div class="join-layout">
 
+            <!-- MEMBERSHIP APPLICATION FORM -->
             <section class="form-section">
                 <h2>Membership Application Form</h2>
 
@@ -137,16 +158,20 @@
                             rows="5"></textarea>
                     </label>
 
+                    <!-- TIMESTAMP -->
                     <input
                         type="hidden"
                         id="timestamp"
                         name="timestamp">
 
                     <input type="submit" value="Submit Membership Application">
+
                 </form>
             </section>
 
+            <!-- MEMBERSHIP LEVELS -->
             <aside class="membership-section">
+
                 <h2>Membership Levels</h2>
                 <p>Choose the membership that best suits your business.</p>
 
@@ -155,8 +180,7 @@
                     <article class="membership-card np-card">
                         <h3>NP Membership</h3>
                         <p>Free membership for nonprofit organizations.</p>
-                        <a href="#npModal" class="modal-link"
-                           onclick="document.getElementById('npModal').showModal(); return false;">
+                        <a href="#npModal" class="modal-link" data-modal="npModal">
                             View Benefits
                         </a>
                     </article>
@@ -164,8 +188,7 @@
                     <article class="membership-card bronze-card">
                         <h3>Bronze Membership</h3>
                         <p>A great starting point for small businesses.</p>
-                        <a href="#bronzeModal" class="modal-link"
-                           onclick="document.getElementById('bronzeModal').showModal(); return false;">
+                        <a href="#bronzeModal" class="modal-link" data-modal="bronzeModal">
                             View Benefits
                         </a>
                     </article>
@@ -173,8 +196,7 @@
                     <article class="membership-card silver-card">
                         <h3>Silver Membership</h3>
                         <p>More opportunities to promote your business.</p>
-                        <a href="#silverModal" class="modal-link"
-                           onclick="document.getElementById('silverModal').showModal(); return false;">
+                        <a href="#silverModal" class="modal-link" data-modal="silverModal">
                             View Benefits
                         </a>
                     </article>
@@ -182,17 +204,17 @@
                     <article class="membership-card gold-card">
                         <h3>Gold Membership</h3>
                         <p>Premium benefits and business exposure.</p>
-                        <a href="#goldModal" class="modal-link"
-                           onclick="document.getElementById('goldModal').showModal(); return false;">
+                        <a href="#goldModal" class="modal-link" data-modal="goldModal">
                             View Benefits
                         </a>
                     </article>
 
                 </div>
             </aside>
+
         </div>
 
-        <!-- NP Membership Modal -->
+        <!-- NP MEMBERSHIP MODAL -->
         <dialog id="npModal">
             <h2>NP Membership Benefits</h2>
             <p><strong>Cost:</strong> Free</p>
@@ -205,7 +227,7 @@
             <button type="button" class="close-modal">Close</button>
         </dialog>
 
-        <!-- Bronze Membership Modal -->
+        <!-- BRONZE MEMBERSHIP MODAL -->
         <dialog id="bronzeModal">
             <h2>Bronze Membership Benefits</h2>
             <p><strong>Cost:</strong> $100 per year</p>
@@ -218,7 +240,7 @@
             <button type="button" class="close-modal">Close</button>
         </dialog>
 
-        <!-- Silver Membership Modal -->
+        <!-- SILVER MEMBERSHIP MODAL -->
         <dialog id="silverModal">
             <h2>Silver Membership Benefits</h2>
             <p><strong>Cost:</strong> $200 per year</p>
@@ -231,7 +253,7 @@
             <button type="button" class="close-modal">Close</button>
         </dialog>
 
-        <!-- Gold Membership Modal -->
+        <!-- GOLD MEMBERSHIP MODAL -->
         <dialog id="goldModal">
             <h2>Gold Membership Benefits</h2>
             <p><strong>Cost:</strong> $350 per year</p>
@@ -247,11 +269,13 @@
 
     </main>
 
+    <!-- FOOTER -->
     <footer>
         <p>Plainside Valley Chamber of Commerce</p>
         <p>Supporting local businesses and building our community.</p>
         <p>&copy; <span id="currentYear"></span> Plainside Valley Chamber of Commerce</p>
         <p>Whitney Carleen Snyder | WDD231</p>
     </footer>
+
 </body>
 </html>
