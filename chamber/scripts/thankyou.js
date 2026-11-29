@@ -1,23 +1,41 @@
+
+// Get the submitted form information from the URL
 const params = new URLSearchParams(window.location.search);
+
+// Display submitted information
 const fields = [
-  ['firstName', 'submitted-first-name'],
-  ['lastName', 'submitted-last-name'],
-  ['email', 'submitted-email'],
-  ['phone', 'submitted-phone'],
-  ['organization', 'submitted-organization'],
+    "firstName",
+    "lastName",
+    "email",
+    "phone",
+    "businessName"
 ];
 
-fields.forEach(([key, elementId]) => {
-  const element = document.getElementById(elementId);
-  const value = params.get(key);
-  if (element && value) element.textContent = value;
+fields.forEach((field) => {
+    const element = document.getElementById(field);
+
+    if (element) {
+        element.textContent = params.get(field) || "Not provided";
+    }
 });
 
-const timestampElement = document.getElementById('submitted-timestamp');
-const timestamp = params.get('timestamp');
-if (timestampElement && timestamp) {
-  const parsedDate = new Date(timestamp);
-  timestampElement.textContent = Number.isNaN(parsedDate.getTime())
-    ? timestamp
-    : parsedDate.toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' });
+// Display and format the submission timestamp
+const timestampElement = document.getElementById("timestamp");
+const timestampValue = params.get("timestamp");
+
+if (timestampElement && timestampValue) {
+    const date = new Date(timestampValue);
+
+    timestampElement.textContent = isNaN(date.getTime())
+        ? "Not available"
+        : date.toLocaleString();
+} else if (timestampElement) {
+    timestampElement.textContent = "Not available";
+}
+
+// Display current year
+const yearElement = document.getElementById("currentYear");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
 }
