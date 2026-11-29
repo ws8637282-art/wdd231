@@ -8,48 +8,85 @@
     <meta name="description" content="Discover local attractions, parks, landmarks, and places of interest in the Plainside Valley area.">
     <meta name="author" content="Whitney Carleen Snyder">
 
+    <!-- OPEN GRAPH META TAGS -->
     <meta property="og:title" content="Discover | Plainside Valley Chamber of Commerce">
-    <meta property="og:description" content="Explore places of interest in the Plainside Valley area.">
+    <meta property="og:description" content="Explore places of interest, local attractions, and landmarks in the Plainside Valley area.">
+    <meta property="og:image" content="https://ws8637282-art.github.io/wdd231/chamber/images/valley-hero.svg">
+    <meta property="og:url" content="https://ws8637282-art.github.io/wdd231/chamber/discover.html">
     <meta property="og:type" content="website">
 
     <title>Discover | Plainside Valley Chamber of Commerce</title>
 
-    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/discover.css">
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <script type="module" src="js/discover.js"></script>
+    <!-- FAVICON -->
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/large.css">
+    <link rel="stylesheet" href="styles/discover.css">
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="scripts/menu.js" defer></script>
+    <script src="scripts/date.js" defer></script>
+    <script type="module" src="scripts/discover.js"></script>
 </head>
 
 <body>
     <header>
         <div class="header-content">
-            <img src="images/logo.svg" alt="Plainside Valley Chamber of Commerce logo" width="60" height="60">
-            <div>
-                <h1>Plainside Valley</h1>
-                <p>Chamber of Commerce</p>
-            </div>
+            <a href="index.html" class="brand">
+                <img
+                    src="images/logo.svg"
+                    alt="Plainside Valley Chamber of Commerce logo"
+                    width="60"
+                    height="60"
+                >
+                <span>
+                    <strong>Plainside Valley</strong>
+                    <span>Chamber of Commerce</span>
+                </span>
+            </a>
         </div>
 
-        <button id="menu-button" aria-label="Open navigation menu">☰</button>
+        <button
+            id="menu-button"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="navigation"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
 
-        <nav id="navigation">
+        <nav id="navigation" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="directory.html">Directory</a>
+            <a href="discover.html" class="active" aria-current="page">Discover</a>
             <a href="join.html">Join</a>
-            <a href="discover.html" aria-current="page">Discover</a>
         </nav>
     </header>
 
     <main>
-        <h2 class="page-title">Discover Our Community</h2>
+        <h1 class="page-title">Discover Our Community</h1>
 
-        <section class="visit-message">
-            <p id="visit-message">Welcome! Let us know if you have any questions.</p>
+        <section class="visit-message" aria-live="polite">
+            <p id="visit-message">
+                Welcome! Explore the interesting places in our community.
+            </p>
         </section>
 
-        <section id="discover-gallery" class="discover-gallery" aria-label="Places of interest">
-            <!-- JavaScript adds the eight attraction cards here -->
+        <section
+            id="discover-gallery"
+            class="discover-gallery"
+            aria-label="Places of interest"
+        >
+            <!-- JavaScript adds the eight attraction cards here. -->
         </section>
     </main>
 
@@ -64,7 +101,10 @@
         <div>
             <p>WDD231 Chamber Project</p>
             <p>Whitney Carleen Snyder</p>
-            <p>&copy; <span id="current-year"></span> Plainside Valley Chamber of Commerce</p>
+            <p>
+                &copy; <span id="current-year"></span>
+                Plainside Valley Chamber of Commerce
+            </p>
             <p>Last Modified: <span id="last-modified"></span></p>
         </div>
     </footer>
