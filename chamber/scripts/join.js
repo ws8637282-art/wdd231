@@ -1,18 +1,30 @@
-const loadedAt = document.querySelector('#form-loaded');
-if (loadedAt) loadedAt.value = new Date().toISOString();
 
-document.querySelectorAll('.modal-link[data-dialog]').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    const dialog = document.getElementById(link.dataset.dialog);
-    if (!dialog || typeof dialog.showModal !== 'function') return;
-    event.preventDefault();
-    dialog.showModal();
-  });
+// Set the timestamp when the page loads
+const timestampField = document.querySelector("#timestamp");
+
+if (timestampField) {
+    timestampField.value = new Date().toISOString();
+}
+
+// Set the current year
+const yearElement = document.querySelector("#currentYear");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+// Close membership modals
+document.querySelectorAll(".close-modal").forEach((button) => {
+    button.addEventListener("click", () => {
+        button.closest("dialog").close();
+    });
 });
 
-document.querySelectorAll('.benefit-dialog').forEach((dialog) => {
-  dialog.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+// Close modal when clicking outside its content
+document.querySelectorAll("dialog").forEach((dialog) => {
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
 });
