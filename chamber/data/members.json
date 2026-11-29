@@ -1,27 +1,43 @@
 
 [
     {
-        "name": "Plainside Valley Bakery",
-        "address": "214 Orchard Avenue, Plainside Valley, WA",
-        "phone": "(206) 555-0123",
+        "name": "Plainside Business Center",
+        "address": "Apia, Samoa",
+        "phone": "+685 12345",
         "website": "https://example.com",
-        "image": "images/bakery.png",
-        "membership": 3
+        "image": "images/business1.png",
+        "membershipLevel": 3
     },
     {
-        "name": "Valley Garden Center",
-        "address": "45 Garden Road, Plainside Valley, WA",
-        "phone": "(206) 555-0145",
+        "name": "Valley Technology Services",
+        "address": "Apia, Samoa",
+        "phone": "+685 23456",
         "website": "https://example.com",
-        "image": "images/garden.png",
-        "membership": 2
+        "image": "images/business2.png",
+        "membershipLevel": 2
     },
     {
-        "name": "Orchard Valley Cafe",
-        "address": "88 Orchard Avenue, Plainside Valley, WA",
-        "phone": "(206) 555-0198",
+        "name": "Pacific Trading Company",
+        "address": "Apia, Samoa",
+        "phone": "+685 34567",
         "website": "https://example.com",
-        "image": "images/cafe.png",
-        "membership": 3
+        "image": "images/business3.png",
+        "membershipLevel": 3
+    },
+    {
+        "name": "Island Office Supplies",
+        "address": "Apia, Samoa",
+        "phone": "+685 45678",
+        "website": "https://example.com",
+        "image": "images/business4.png",
+        "membershipLevel": 2
+    },
+    {
+        "name": "Community Financial Services",
+        "address": "Apia, Samoa",
+        "phone": "+685 56789",
+        "website": "https://example.com",
+        "image": "images/business5.png",
+        "membershipLevel": 1
     }
 ]
