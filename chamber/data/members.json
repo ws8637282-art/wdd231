@@ -1,10 +1,11 @@
+
 [
     {
         "name": "Plainside Business Center",
         "address": "Apia, Samoa",
         "phone": "+685 12345",
         "website": "https://example.com",
-        "image": "images/business1.png",
+        "image": "images/business1.jpg",
         "membershipLevel": 3
     },
     {
@@ -12,7 +13,7 @@
         "address": "Apia, Samoa",
         "phone": "+685 23456",
         "website": "https://example.com",
-        "image": "images/business2.png",
+        "image": "images/business2.jpg",
         "membershipLevel": 2
     },
     {
@@ -20,7 +21,7 @@
         "address": "Apia, Samoa",
         "phone": "+685 34567",
         "website": "https://example.com",
-        "image": "images/business3.png",
+        "image": "images/business3.jpg",
         "membershipLevel": 3
     },
     {
@@ -28,7 +29,7 @@
         "address": "Apia, Samoa",
         "phone": "+685 45678",
         "website": "https://example.com",
-        "image": "images/business4.png",
+        "image": "images/business4.jpg",
         "membershipLevel": 2
     },
     {
@@ -36,7 +37,7 @@
         "address": "Apia, Samoa",
         "phone": "+685 56789",
         "website": "https://example.com",
-        "image": "images/business5.png",
+        "image": "images/business5.jpg",
         "membershipLevel": 1
     }
 ]
