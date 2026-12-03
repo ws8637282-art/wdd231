@@ -1,0 +1,207 @@
+
+:root {
+    --ocean-blue: #0077B6;
+    --sand-beige: #F4E1C1;
+    --palm-green: #2D6A4F;
+    --dark-text: #183047;
+    --white: #ffffff;
+}
+
+body {
+    font-family: "Roboto", Arial, sans-serif;
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3, nav {
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+header {
+    background-color: var(--ocean-blue);
+    color: var(--white);
+    padding: 1rem;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 1.5rem;
+}
+
+#menu-button {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--white);
+    padding: 0.5rem 0.8rem;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+}
+
+nav.show {
+    display: flex;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.8rem;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: var(--palm-green);
+}
+
+.hero {
+    min-height: 400px;
+    background: linear-gradient(#0006, #0006), url("../images/samoa-home.jpg") center/cover;
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.button,
+button {
+    display: inline-block;
+    background-color: var(--palm-green);
+    color: var(--white);
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.intro,
+.featured,
+.newsletter,
+.page-content {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.feature-grid,
+.tips-grid,
+.attractions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.feature-grid article,
+.tips-grid article,
+.attraction-card {
+    background-color: var(--sand-beige);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.attraction-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.card-content {
+    padding: 0.5rem;
+}
+
+.filter-area,
+form {
+    margin: 1.5rem 0;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.7rem;
+    margin: 0.4rem 0;
+    border: 1px solid #555;
+    border-radius: 5px;
+}
+
+dialog {
+    max-width: 500px;
+    width: 90%;
+    border: none;
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 65%);
+}
+
+footer {
+    background-color: var(--ocean-blue);
+    color: var(--white);
+    text-align: center;
+    padding: 1.5rem;
+}
+
+footer a {
+    color: var(--white);
+    margin: 0 0.5rem;
+}
+
+@media (min-width: 650px) {
+    #menu-button {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+    }
+
+    .feature-grid,
+    .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .attractions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 950px) {
+    .attractions-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tips-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
