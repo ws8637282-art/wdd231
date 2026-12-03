@@ -4,6 +4,10 @@ const dialogContent = document.querySelector("#dialog-content");
 const closeButton = document.querySelector("#close-dialog");
 
 export function openAttractionDialog(place) {
+    if (!dialog || !dialogContent) {
+        return;
+    }
+
     dialogContent.innerHTML = `
         <h2>${place.name}</h2>
         <p><strong>Category:</strong> ${place.category}</p>
