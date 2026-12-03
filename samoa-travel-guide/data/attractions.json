@@ -1,0 +1,123 @@
+
+[
+    {
+        "id": 1,
+        "name": "To Sua Ocean Trench",
+        "category": "Nature",
+        "location": "Lotofaga, Upolu",
+        "description": "A beautiful natural swimming hole surrounded by tropical gardens.",
+        "image": "images/to-sua.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Lalomanu Beach",
+        "category": "Beach",
+        "location": "Lalomanu, Upolu",
+        "description": "A lovely beach with clear water and beautiful coastal views.",
+        "image": "images/lalomanu.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Papapapaitai Falls",
+        "category": "Waterfall",
+        "location": "Upolu",
+        "description": "A tall waterfall surrounded by green forest.",
+        "image": "images/papapapaitai.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Piula Cave Pool",
+        "category": "Nature",
+        "location": "Lufilufi, Upolu",
+        "description": "A freshwater swimming pool connected to a cave.",
+        "image": "images/piula.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Robert Louis Stevenson Museum",
+        "category": "Culture",
+        "location": "Vailima, Upolu",
+        "description": "A museum in the former home of writer Robert Louis Stevenson.",
+        "image": "images/stevenson.jpg"
+    },
+    {
+        "id": 6,
+        "name": "Afu Aau Waterfall",
+        "category": "Waterfall",
+        "location": "Savai'i",
+        "description": "A beautiful waterfall and freshwater swimming area.",
+        "image": "images/afu-aau.jpg"
+    },
+    {
+        "id": 7,
+        "name": "Alofaaga Blowholes",
+        "category": "Adventure",
+        "location": "Taga, Savai'i",
+        "description": "A coastal attraction where ocean water rises through lava formations.",
+        "image": "images/alofaaga.jpg"
+    },
+    {
+        "id": 8,
+        "name": "Saleaula Lava Fields",
+        "category": "Nature",
+        "location": "Savai'i",
+        "description": "Historic lava fields created by a volcanic eruption.",
+        "image": "images/saleaula.jpg"
+    },
+    {
+        "id": 9,
+        "name": "Aganoa Black Sand Beach",
+        "category": "Beach",
+        "location": "Upolu",
+        "description": "A peaceful beach known for its dark volcanic sand.",
+        "image": "images/aganoa.jpg"
+    },
+    {
+        "id": 10,
+        "name": "Palolo Deep Marine Reserve",
+        "category": "Adventure",
+        "location": "Apia, Upolu",
+        "description": "A marine reserve where visitors can explore underwater life.",
+        "image": "images/palolo.jpg"
+    },
+    {
+        "id": 11,
+        "name": "Sopoaga Falls",
+        "category": "Waterfall",
+        "location": "Upolu",
+        "description": "A scenic waterfall surrounded by tropical plants.",
+        "image": "images/sopoaga.jpg"
+    },
+    {
+        "id": 12,
+        "name": "Falealupo Canopy Walkway",
+        "category": "Adventure",
+        "location": "Falealupo, Savai'i",
+        "description": "A forest attraction with views of the surrounding trees.",
+        "image": "images/falealupo.jpg"
+    },
+    {
+        "id": 13,
+        "name": "Immaculate Conception Cathedral",
+        "category": "Culture",
+        "location": "Apia, Upolu",
+        "description": "A well-known cathedral in the centre of Apia.",
+        "image": "images/cathedral.jpg"
+    },
+    {
+        "id": 14,
+        "name": "Manase Beach",
+        "category": "Beach",
+        "location": "Manase, Savai'i",
+        "description": "A coastal area with beautiful views and beach accommodation.",
+        "image": "images/manase.jpg"
+    },
+    {
+        "id": 15,
+        "name": "Papase'ea Sliding Rocks",
+        "category": "Adventure",
+        "location": "Se'ese'e, Upolu",
+        "description": "Natural rock formations along a freshwater stream.",
+        "image": "images/papaseea.jpg"
+    }
+]
