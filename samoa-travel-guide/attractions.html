@@ -4,19 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore beaches, waterfalls, villages, and other attractions in Samoa.">
+
+    <meta
+        name="description"
+        content="Explore beautiful beaches, waterfalls, villages, and cultural attractions around Samoa."
+    >
     <meta name="author" content="Whitney Carleen Snyder">
 
-    <meta property="og:title" content="Samoa Attractions">
-    <meta property="og:description" content="Discover places to visit in Samoa.">
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Samoa Travel Guide | Attractions">
+    <meta
+        property="og:description"
+        content="Discover beautiful places and attractions to visit in Samoa."
+    >
     <meta property="og:type" content="website">
-    <meta property="og:image" content="images/samoa-attractions.jpg">
-    <meta property="og:url" content="https://YOUR-USERNAME.github.io/wdd231/samoa-travel-guide/attractions.html">
+    <meta
+        property="og:image"
+        content="https://ws8637282-art.github.io/wdd231/final/images/samoa-attractions.jpg"
+    >
+    <meta
+        property="og:url"
+        content="https://ws8637282-art.github.io/wdd231/final/attractions.html"
+    >
 
     <title>Samoa Travel Guide | Attractions</title>
+
     <link rel="icon" href="images/favicon.png">
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/styles.css">
+
+    <script type="module" src="scripts/main.js"></script>
     <script type="module" src="scripts/attractions.js"></script>
 </head>
 
@@ -24,10 +41,22 @@
     <header>
         <div class="header-content">
             <h1>Samoa Travel Guide</h1>
-            <button id="menu-button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-            <nav id="navigation">
+
+            <button
+                id="menu-button"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navigation"
+            >
+                ☰
+            </button>
+
+            <nav id="navigation" aria-label="Main navigation">
                 <a href="index.html">Home</a>
-                <a href="attractions.html" class="active">Attractions</a>
+                <a href="attractions.html" class="active" aria-current="page">
+                    Attractions
+                </a>
                 <a href="tips.html">Travel Tips</a>
             </nav>
         </div>
@@ -35,10 +64,14 @@
 
     <main class="page-content">
         <h2>Explore Attractions in Samoa</h2>
-        <p>Discover some beautiful places to visit around Samoa.</p>
+
+        <p>
+            Discover some beautiful places to visit around Samoa.
+        </p>
 
         <div class="filter-area">
             <label for="category-filter">Filter by category</label>
+
             <select id="category-filter">
                 <option value="all">All Attractions</option>
                 <option value="Beach">Beaches</option>
@@ -50,20 +83,35 @@
         </div>
 
         <p id="result-count" aria-live="polite"></p>
+
         <div id="attractions-container" class="attractions-grid">
             <p>Loading attractions...</p>
         </div>
     </main>
 
-    <dialog id="attraction-dialog">
+    <dialog
+        id="attraction-dialog"
+        aria-labelledby="dialog-title"
+    >
         <div id="dialog-content"></div>
-        <button id="close-dialog">Close</button>
+
+        <button id="close-dialog" type="button">
+            Close
+        </button>
     </dialog>
 
     <footer>
-        <p>&copy; <span id="year"></span> Samoa Travel Guide</p>
+        <p>
+            &copy; <span id="year"></span> Samoa Travel Guide
+            | Whitney Carleen Snyder
+        </p>
+
         <a href="attributions.html">Attributions</a>
-        <a href="#">Project Video</a>
+
+        <!-- Replace this URL with your published demonstration video -->
+        <a href="VIDEO-URL-HERE" target="_blank" rel="noopener noreferrer">
+            Project Video
+        </a>
     </footer>
 </body>
 </html>
