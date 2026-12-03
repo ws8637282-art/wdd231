@@ -1,15 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta
-      name="description"
-      content="Course home page for WDD 231 showing projects, skills, and certificate information."
+        name="description"
+        content="Course home page for WDD 231 showing projects, skills, and certificate information."
     >
 
     <meta name="author" content="Whitney Carleen Snyder">
+
+    <meta property="og:title" content="WDD 231 | Home | Whitney Carleen Snyder">
+    <meta
+        property="og:description"
+        content="Explore my WDD 231 course work, web development projects, and programming skills."
+    >
+    <meta property="og:type" content="website">
+    <meta
+        property="og:image"
+        content="https://ws8637282-art.github.io/wdd231/images/logo.svg"
+    >
 
     <title>WDD 231 | Home | Whitney Carleen Snyder</title>
 
@@ -17,8 +29,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap"
-      rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
     >
 
     <link rel="stylesheet" href="styles/normalize.css">
@@ -28,217 +40,202 @@
     <script src="scripts/menu.js" defer></script>
     <script src="scripts/date.js" defer></script>
     <script src="scripts/courses.js" defer></script>
-  </head>
+</head>
 
-  <body>
+<body>
     <header>
-      <div class="header-wrap">
+        <div class="header-wrap">
+            <div class="brand">
+                <img
+                    src="images/logo.svg"
+                    alt="Whitney Carleen Snyder logo"
+                    class="logo"
+                >
+                <span class="site-name">Whitney Carleen Snyder</span>
+            </div>
 
-        <div class="brand">
-          <img
-            src="images/logo.svg"
-            alt="Whitney Carleen Snyder site logo"
-            class="logo"
-          >
-          <span class="site-name">Whitney Carleen Snyder</span>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-controls="primary-nav"
+                aria-expanded="false"
+                aria-label="Open navigation menu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
 
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-controls="primary-nav"
-          aria-expanded="false"
-          aria-label="Open navigation menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul id="primary-nav" class="nav-list">
+                <li>
+                    <a href="index.html" class="active" aria-current="page">Home</a>
+                </li>
 
-      </div>
+                <li>
+                    <a href="chamber/index.html">Chamber</a>
+                </li>
 
-      <nav class="site-nav" aria-label="Main navigation">
-        <ul id="primary-nav" class="nav-list">
-
-          <li>
-            <a href="index.html" class="active">Home</a>
-          </li>
-
-          <li>
-            <a href="chamber/index.html">Chamber</a>
-          </li>
-
-          <li>
-            <a href="final/index.html">Final</a>
-          </li>
-
-        </ul>
-      </nav>
+                <li>
+                    <a href="final/index.html">Final</a>
+                </li>
+            </ul>
+        </nav>
     </header>
 
     <main>
-      <h1>Home</h1>
+        <h1>Home</h1>
 
-      <section aria-labelledby="about-heading">
-        <h2 id="about-heading">About Me</h2>
+        <section aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
 
-        <div class="section-content intro-grid">
+            <div class="section-content intro-grid">
+                <div class="intro-copy">
+                    <p>
+                        I am a student in the Web and Computer Programming certificate
+                        program, and I am building practical front-end skills through
+                        responsive design, semantic HTML, CSS, and JavaScript.
+                    </p>
 
-          <div class="intro-copy">
-            <p>
-              I am a student in the Web and Computer Programming certificate
-              program, and I am building practical front-end skills through
-              responsive design, semantic HTML, CSS, and JavaScript.
-            </p>
+                    <p>
+                        This course page demonstrates a clean, accessible, and
+                        mobile-friendly home page while applying strong design
+                        principles and modern web standards.
+                    </p>
+                </div>
 
-            <p>
-              This course page demonstrates a clean, accessible, and
-              mobile-friendly home page while applying strong design
-              principles and modern web standards.
-            </p>
-          </div>
+                <div class="info-card accent-card">
+                    <h3>Learning Focus</h3>
 
-          <div class="info-card accent-card">
-            <h3>Learning Focus</h3>
+                    <ul>
+                        <li>Responsive web design</li>
+                        <li>Accessibility and usability</li>
+                        <li>SEO-friendly structure</li>
+                        <li>JavaScript interactivity</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-            <ul>
-              <li>Responsive web design</li>
-              <li>Accessibility and usability</li>
-              <li>SEO-friendly structure</li>
-              <li>JavaScript interactivity</li>
-            </ul>
-          </div>
+        <section aria-labelledby="courses-heading">
+            <h2 id="courses-heading">Course Information</h2>
 
-        </div>
-      </section>
+            <div class="course-controls">
+                <button
+                    type="button"
+                    class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true"
+                >
+                    All Courses
+                </button>
 
-      <section aria-labelledby="courses-heading">
-        <h2 id="courses-heading">Course Information</h2>
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="WDD"
+                    aria-pressed="false"
+                >
+                    WDD Courses
+                </button>
 
-        <div class="course-controls">
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="CSE"
+                    aria-pressed="false"
+                >
+                    CSE Courses
+                </button>
+            </div>
 
-          <button
-            type="button"
-            class="filter-btn active"
-            data-filter="all"
-          >
-            All Courses
-          </button>
+            <div
+                id="course-list"
+                class="course-list"
+                aria-live="polite"
+            ></div>
 
-          <button
-            type="button"
-            class="filter-btn"
-            data-filter="WDD"
-          >
-            WDD Courses
-          </button>
+            <p
+                id="total-credits"
+                class="total-credits"
+                aria-live="polite"
+            ></p>
+        </section>
 
-          <button
-            type="button"
-            class="filter-btn"
-            data-filter="CSE"
-          >
-            CSE Courses
-          </button>
+        <section aria-labelledby="work-heading">
+            <h2 id="work-heading">Project Highlights</h2>
 
-        </div>
+            <div class="card-grid">
+                <article class="mini-card">
+                    <h3>Responsive Design</h3>
+                    <p>
+                        I focus on layout patterns that adjust naturally across mobile,
+                        tablet, and desktop devices.
+                    </p>
+                </article>
 
-        <div
-          id="course-list"
-          class="course-list"
-          aria-live="polite"
-        ></div>
+                <article class="mini-card">
+                    <h3>Accessibility</h3>
+                    <p>
+                        Semantic structure, clear contrast, and meaningful text ensure
+                        a more inclusive user experience.
+                    </p>
+                </article>
 
-        <p
-          id="total-credits"
-          class="total-credits"
-          aria-live="polite"
-        ></p>
-      </section>
-
-      <section aria-labelledby="work-heading">
-        <h2 id="work-heading">Project Highlights</h2>
-
-        <div class="card-grid">
-
-          <article class="mini-card">
-            <h3>Responsive Design</h3>
-            <p>
-              I focus on layout patterns that adjust naturally across mobile,
-              tablet, and desktop devices.
-            </p>
-          </article>
-
-          <article class="mini-card">
-            <h3>Accessibility</h3>
-            <p>
-              Semantic structure, clear contrast, and meaningful text ensure
-              a more inclusive user experience.
-            </p>
-          </article>
-
-          <article class="mini-card">
-            <h3>JavaScript</h3>
-            <p>
-              I use scripting to create interactive interfaces, dynamic
-              content, and user-driven filtering.
-            </p>
-          </article>
-
-        </div>
-      </section>
+                <article class="mini-card">
+                    <h3>JavaScript</h3>
+                    <p>
+                        I use scripting to create interactive interfaces, dynamic
+                        content, and user-driven filtering.
+                    </p>
+                </article>
+            </div>
+        </section>
     </main>
 
     <footer>
+        <div class="footer-item social-links">
+            <a
+                href="https://github.com/ws8637282-art"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit my GitHub profile"
+            >
+                GitHub
+            </a>
 
-      <div class="footer-item social-links">
+            <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit LinkedIn"
+            >
+                LinkedIn
+            </a>
 
-        <a
-          href="https://github.com/ws8637282-art"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub"
-        >
-          GitHub
-        </a>
+            <a
+                href="https://www.facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Facebook"
+            >
+                Facebook
+            </a>
+        </div>
 
-        <a
-          href="https://www.linkedin.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="LinkedIn"
-        >
-          LinkedIn
-        </a>
+        <div class="footer-item footer-meta">
+            <p>
+                &copy; <span id="currentYear"></span>
+                Whitney Carleen Snyder
+            </p>
 
-        <a
-          href="https://www.facebook.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Facebook"
-        >
-          Facebook
-        </a>
+            <p>Samoa</p>
+        </div>
 
-      </div>
-
-      <div class="footer-item footer-meta">
-
-        <p>
-          &copy; <span id="currentYear"></span>
-          Whitney Carleen Snyder
-        </p>
-
-        <p>Samoa</p>
-
-      </div>
-
-      <div class="footer-item">
-
-        <p id="lastModified">Last modified:</p>
-
-      </div>
-
+        <div class="footer-item">
+            <p id="lastModified">Last modified:</p>
+        </div>
     </footer>
-  </body>
+</body>
 </html>
