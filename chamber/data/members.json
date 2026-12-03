@@ -1,43 +1,72 @@
 
-[
-    {
-        "name": "Plainside Business Center",
-        "address": "Apia, Samoa",
-        "phone": "+685 12345",
-        "website": "https://example.com",
-        "image": "images/business1.png",
-        "membershipLevel": 3
-    },
-    {
-        "name": "Valley Technology Services",
-        "address": "Apia, Samoa",
-        "phone": "+685 23456",
-        "website": "https://example.com",
-        "image": "images/business2.png",
-        "membershipLevel": 2
-    },
-    {
-        "name": "Pacific Trading Company",
-        "address": "Apia, Samoa",
-        "phone": "+685 34567",
-        "website": "https://example.com",
-        "image": "images/business3.png",
-        "membershipLevel": 3
-    },
-    {
-        "name": "Island Office Supplies",
-        "address": "Apia, Samoa",
-        "phone": "+685 45678",
-        "website": "https://example.com",
-        "image": "images/business4.png",
-        "membershipLevel": 2
-    },
-    {
-        "name": "Community Financial Services",
-        "address": "Apia, Samoa",
-        "phone": "+685 56789",
-        "website": "https://example.com",
-        "image": "images/business5.png",
-        "membershipLevel": 1
+const spotlightContainer = document.querySelector("#spotlights");
+
+async function loadSpotlights() {
+    try {
+        const response = await fetch("data/members.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load members.json");
+        }
+
+        const members = await response.json();
+
+        // Select Gold and Silver members only
+        const qualifiedMembers = members.filter(member =>
+            member.membershipLevel === 2 ||
+            member.membershipLevel === 3
+        );
+
+        // Randomly shuffle the businesses
+        const shuffledMembers = qualifiedMembers.sort(
+            () => Math.random() - 0.5
+        );
+
+        // Select three random businesses
+        const selectedMembers = shuffledMembers.slice(0, 3);
+
+        // Clear the loading message
+        spotlightContainer.innerHTML = "";
+
+        // Display selected businesses
+        selectedMembers.forEach(member => {
+
+            const card = document.createElement("div");
+            card.classList.add("spotlight-card");
+
+            const membership = member.membershipLevel === 3
+                ? "Gold Member"
+                : "Silver Member";
+
+            card.innerHTML = `
+                <img src="${member.image}" 
+                     alt="${member.name}"
+                     loading="lazy">
+
+                <h3>${member.name}</h3>
+
+                <p>${member.address}</p>
+
+                <p>${member.phone}</p>
+
+                <p class="membership">${membership}</p>
+
+                <a href="${member.website}" 
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit Website
+                </a>
+            `;
+
+            spotlightContainer.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Error loading business spotlights:", error);
+
+        spotlightContainer.textContent =
+            "Business spotlights are currently unavailable.";
     }
-]
+}
+
+loadSpotlights();
