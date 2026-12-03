@@ -4,19 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Read useful travel tips for visiting Samoa, including transport, culture, and packing advice.">
+
+    <meta
+        name="description"
+        content="Read useful travel tips for visiting Samoa, including transportation, local culture, weather, and packing advice."
+    >
     <meta name="author" content="Whitney Carleen Snyder">
 
-    <meta property="og:title" content="Samoa Travel Tips">
-    <meta property="og:description" content="Prepare for your visit to Samoa with these helpful tips.">
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Samoa Travel Guide | Travel Tips">
+    <meta
+        property="og:description"
+        content="Prepare for your visit to Samoa with helpful travel tips about culture, transportation, and more."
+    >
     <meta property="og:type" content="website">
-    <meta property="og:image" content="images/samoa-tips.jpg">
-    <meta property="og:url" content="https://YOUR-USERNAME.github.io/wdd231/samoa-travel-guide/tips.html">
+    <meta
+        property="og:image"
+        content="https://ws8637282-art.github.io/wdd231/final/images/samoa-tips.jpg"
+    >
+    <meta
+        property="og:url"
+        content="https://ws8637282-art.github.io/wdd231/final/tips.html"
+    >
 
     <title>Samoa Travel Guide | Travel Tips</title>
+
     <link rel="icon" href="images/favicon.png">
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/styles.css">
+
+    <script type="module" src="scripts/main.js"></script>
     <script type="module" src="scripts/tips.js"></script>
 </head>
 
@@ -24,63 +41,111 @@
     <header>
         <div class="header-content">
             <h1>Samoa Travel Guide</h1>
-            <button id="menu-button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-            <nav id="navigation">
+
+            <button
+                id="menu-button"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navigation"
+            >
+                ☰
+            </button>
+
+            <nav id="navigation" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="attractions.html">Attractions</a>
-                <a href="tips.html" class="active">Travel Tips</a>
+                <a href="tips.html" class="active" aria-current="page">
+                    Travel Tips
+                </a>
             </nav>
         </div>
     </header>
 
     <main class="page-content">
         <h2>Travel Tips for Samoa</h2>
-        <p>Here are some helpful things to know before visiting Samoa.</p>
 
-        <section class="tips-grid">
+        <p>
+            Here are some helpful things to know before visiting Samoa.
+        </p>
+
+        <section class="tips-grid" aria-label="Travel advice">
+
             <article>
                 <h3>Respect the Culture</h3>
-                <p>Respect local customs, villages, and traditional ways of life.</p>
+                <p>
+                    Respect local customs, villages, and traditional ways of life.
+                </p>
             </article>
 
             <article>
                 <h3>Sunday in Samoa</h3>
-                <p>Sunday is an important day for church and family. Plan activities with local customs in mind.</p>
+                <p>
+                    Sunday is an important day for church and family.
+                    Plan activities with local customs in mind.
+                </p>
             </article>
 
             <article>
                 <h3>Clothing</h3>
-                <p>Pack comfortable clothes. Wear modest clothing when visiting villages and churches.</p>
+                <p>
+                    Pack comfortable clothes. Wear modest clothing
+                    when visiting villages and churches.
+                </p>
             </article>
 
             <article>
                 <h3>Transportation</h3>
-                <p>Plan how you will travel between places. Buses, taxis, and rental vehicles may be options.</p>
+                <p>
+                    Plan how you will travel between places.
+                    Buses, taxis, and rental vehicles may be options.
+                </p>
             </article>
 
             <article>
                 <h3>Weather</h3>
-                <p>Bring sunscreen, light clothing, and rain protection.</p>
+                <p>
+                    Bring sunscreen, light clothing, and rain protection.
+                </p>
             </article>
 
             <article>
                 <h3>Language</h3>
-                <p>Samoan and English are widely used. Learning a few Samoan greetings can be helpful.</p>
+                <p>
+                    Samoan and English are widely used.
+                    Learning a few Samoan greetings can be helpful.
+                </p>
             </article>
+
         </section>
 
         <section class="contact-section">
             <h2>Share Your Travel Plans</h2>
+
             <p>Send us your travel interests using this form.</p>
 
             <form action="form-action.html" method="get">
+
                 <label for="name">Your name</label>
-                <input type="text" id="name" name="name" required>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                >
 
                 <label for="email">Email address</label>
-                <input type="email" id="email" name="email" required>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                >
 
                 <label for="interest">What interests you most?</label>
+
                 <select id="interest" name="interest" required>
                     <option value="">Choose one</option>
                     <option value="Beaches">Beaches</option>
@@ -90,14 +155,27 @@
                 </select>
 
                 <button type="submit">Submit</button>
+
             </form>
         </section>
     </main>
 
     <footer>
-        <p>&copy; <span id="year"></span> Samoa Travel Guide</p>
+        <p>
+            &copy; <span id="year"></span> Samoa Travel Guide
+            | Whitney Carleen Snyder
+        </p>
+
         <a href="attributions.html">Attributions</a>
-        <a href="#">Project Video</a>
+
+        <!-- Replace with your actual public demonstration video URL -->
+        <a
+            href="VIDEO-URL-HERE"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Project Video
+        </a>
     </footer>
 </body>
 </html>
