@@ -3,6 +3,10 @@ const spotlightContainer = document.querySelector("#spotlights");
 
 async function getSpotlights() {
     try {
+        if (!spotlightContainer) {
+            throw new Error("Spotlights container not found.");
+        }
+
         const response = await fetch("data/members.json");
 
         if (!response.ok) {
@@ -11,14 +15,14 @@ async function getSpotlights() {
 
         const data = await response.json();
 
-        // Support either a JSON array or an object containing members.
+        // Support an array or an object containing members.
         const members = Array.isArray(data) ? data : data.members;
 
         if (!Array.isArray(members)) {
             throw new Error("Invalid members JSON format.");
         }
 
-        // Only Gold and Silver members.
+        // Select Gold and Silver members only.
         const eligibleMembers = members.filter(member => {
             const level = String(member.membershipLevel).toLowerCase();
 
@@ -81,16 +85,20 @@ async function getSpotlights() {
 
             const website = document.createElement("a");
 
-            let websiteURL = member.website;
+            let websiteURL = member.website || "#";
 
-            if (!/^https?:\/\//i.test(websiteURL)) {
+            if (websiteURL !== "#" &&
+                !/^https?:\/\//i.test(websiteURL)) {
                 websiteURL = `https://${websiteURL}`;
             }
 
             website.href = websiteURL;
             website.textContent = "Visit Website";
-            website.target = "_blank";
-            website.rel = "noopener noreferrer";
+
+            if (websiteURL !== "#") {
+                website.target = "_blank";
+                website.rel = "noopener noreferrer";
+            }
 
             const membership = document.createElement("p");
             membership.classList.add("membership");
@@ -115,8 +123,10 @@ async function getSpotlights() {
         });
 
     } catch (error) {
-        spotlightContainer.textContent =
-            "Business spotlights are currently unavailable.";
+        if (spotlightContainer) {
+            spotlightContainer.textContent =
+                "Business spotlights are currently unavailable.";
+        }
 
         console.error("Spotlight Error:", error);
     }
