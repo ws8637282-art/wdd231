@@ -4,19 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="Discover Samoa with our travel guide. Explore beautiful attractions, travel tips, and places to visit.">
     <meta name="author" content="Whitney Carleen Snyder">
 
-    <meta property="og:title" content="Samoa Travel Guide">
-    <meta property="og:description" content="Explore Samoa's beautiful places and plan your island adventure.">
+    <meta property="og:title" content="Samoa Travel Guide | Home">
+    <meta property="og:description" content="Explore Samoa's beautiful places, waterfalls, beaches, and culture with this helpful travel guide.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="images/samoa-home.jpg">
-    <meta property="og:url" content="https://YOUR-USERNAME.github.io/wdd231/samoa-travel-guide/">
+    <meta property="og:image" content="https://ws8637282-art.github.io/wdd231/samoa-travel-guide/images/samoa-home.jpg">
+    <meta property="og:url" content="https://ws8637282-art.github.io/wdd231/samoa-travel-guide/">
 
     <title>Samoa Travel Guide | Home</title>
+
     <link rel="icon" href="images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/styles.css">
+
+    <!-- JavaScript -->
     <script type="module" src="scripts/main.js"></script>
 </head>
 
@@ -25,6 +36,7 @@
         <div class="header-content">
             <h1>Samoa Travel Guide</h1>
             <button id="menu-button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
             <nav id="navigation">
                 <a href="index.html" class="active">Home</a>
                 <a href="attractions.html">Attractions</a>
@@ -54,6 +66,7 @@
 
         <section class="featured">
             <h2>Plan Your Visit</h2>
+
             <div class="feature-grid">
                 <article>
                     <h3>Beautiful Attractions</h3>
@@ -72,11 +85,13 @@
         <section class="newsletter">
             <h2>Save Your Travel Preferences</h2>
             <p>Enter your name to save a welcome message on this device.</p>
+
             <form id="visitor-form">
                 <label for="visitor-name">Your name</label>
                 <input type="text" id="visitor-name" required>
                 <button type="submit">Save Name</button>
             </form>
+
             <p id="welcome-message" aria-live="polite"></p>
         </section>
     </main>
@@ -85,7 +100,7 @@
         <p>&copy; <span id="year"></span> Samoa Travel Guide</p>
         <p>Created for WDD231</p>
         <a href="attributions.html">Attributions</a>
-        <a href="#">Project Video</a>
+        <a href="video-url-here">Project Video</a>
     </footer>
 </body>
 </html>
