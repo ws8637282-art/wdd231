@@ -11,9 +11,13 @@ body {
     font-family: "Roboto", Arial, sans-serif;
     color: var(--dark-text);
     line-height: 1.6;
+    margin: 0;
 }
 
-h1, h2, h3, nav {
+h1,
+h2,
+h3,
+nav {
     font-family: "Poppins", Arial, sans-serif;
 }
 
@@ -68,7 +72,9 @@ nav a.active {
 
 .hero {
     min-height: 400px;
-    background: linear-gradient(#0006, #0006), url("../images/samoa-home.jpg") center/cover;
+    background:
+        linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 40%)),
+        url("../images/samoa-home.jpg") center/cover;
     color: var(--white);
     display: grid;
     place-items: center;
