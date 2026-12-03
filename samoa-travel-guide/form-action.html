@@ -4,11 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Your Samoa travel form submission.">
+
+    <meta name="description" content="View your submitted information for the Samoa Travel Guide.">
     <meta name="author" content="Whitney Carleen Snyder">
+
+    <meta property="og:title" content="Samoa Travel Guide | Form Submitted">
+    <meta property="og:description" content="Thank you for submitting the Samoa Travel Guide form.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ws8637282-art.github.io/wdd231/final/images/samoa-attractions.jpg">
+    <meta property="og:url" content="https://ws8637282-art.github.io/wdd231/final/form-action.html">
+
     <title>Samoa Travel Guide | Form Submitted</title>
+
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/styles.css">
 </head>
+
 <body>
     <header>
         <h1>Samoa Travel Guide</h1>
@@ -17,22 +29,46 @@
     <main class="page-content">
         <h2>Thank You!</h2>
         <p>Here is the information you submitted:</p>
-        <div id="submitted-data"></div>
+
+        <div id="submitted-data" aria-live="polite"></div>
+
         <a href="index.html" class="button">Return Home</a>
     </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Samoa Travel Guide</p>
+        <p>Created by Whitney Carleen Snyder</p>
+    </footer>
 
     <script>
         const params = new URLSearchParams(window.location.search);
         const output = document.querySelector("#submitted-data");
 
-        ["name", "email", "interest"].forEach((field) => {
-            const paragraph = document.createElement("p");
-            const label = document.createElement("strong");
-            label.textContent = `${field.charAt(0).toUpperCase() + field.slice(1)}: `;
-            paragraph.appendChild(label);
-            paragraph.append(document.createTextNode(params.get(field) || "Not provided"));
-            output.appendChild(paragraph);
-        });
+        const fields = ["name", "email", "interest"];
+
+        const hasSubmission = fields.some((field) => params.has(field));
+
+        if (hasSubmission) {
+            fields.forEach((field) => {
+                const paragraph = document.createElement("p");
+                const label = document.createElement("strong");
+
+                label.textContent =
+                    `${field.charAt(0).toUpperCase() + field.slice(1)}: `;
+
+                paragraph.appendChild(label);
+                paragraph.append(
+                    document.createTextNode(params.get(field) || "Not provided")
+                );
+
+                output.appendChild(paragraph);
+            });
+        } else {
+            output.textContent = "No form information was submitted.";
+        }
+
+        document.querySelector("#year").textContent =
+            new Date().getFullYear();
     </script>
 </body>
 </html>
